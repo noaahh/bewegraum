@@ -1,0 +1,35 @@
+{
+  "id": 11,
+  "name": "Wadendehnung",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "perSide": true,
+  "motion": "calf-stretch",
+  "targets": [
+    "Waden"
+  ],
+  "equipment": [
+    "Wand"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Stütz dich an der Wand ab. Stell das angezeigte Bein nach hinten, Zehen nach vorn.",
+    "Beuge das vordere Knie und lass die hintere Ferse am Boden.",
+    "Halte das hintere Knie gestreckt."
+  ],
+  "phases": [
+    {
+      "name": "Knie gestreckt",
+      "cue": "Hinteres Knie strecken"
+    },
+    {
+      "name": "Knie gebeugt",
+      "cue": "Hinteres Knie leicht beugen",
+      "steps": [
+        "Stütz dich an der Wand ab. Stell das angezeigte Bein nach hinten, Zehen nach vorn.",
+        "Beuge das vordere Knie und lass die hintere Ferse am Boden.",
+        "Beuge jetzt auch das hintere Knie leicht. Die Ferse bleibt unten."
+      ]
+    }
+  ]
+}

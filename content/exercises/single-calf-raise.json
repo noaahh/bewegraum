@@ -1,0 +1,32 @@
+{
+  "id": 14,
+  "name": "Einbeiniges Wadenheben",
+  "group": "Waden & Achillessehne",
+  "reps": 8,
+  "secondsPerRep": 6,
+  "perSide": true,
+  "sets": 2,
+  "motion": "single-calf-raise",
+  "targets": [
+    "Waden"
+  ],
+  "equipment": [
+    "Wand"
+  ],
+  "caution": "Nur wenn beidbeinig beschwerdefrei",
+  "steps": [
+    "Nur wenn das beidbeinige Heben völlig beschwerdefrei war. Sonst überspringen.",
+    "Stütz dich an der Wand ab und heb den anderen Fuß an.",
+    "Heb die Ferse drei Sekunden und senke sie drei Sekunden. Bei Zwicken sofort stoppen."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Ferse heben"
+    },
+    {
+      "at": 0.5,
+      "text": "Langsam absenken"
+    }
+  ]
+}

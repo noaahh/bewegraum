@@ -1,0 +1,48 @@
+{
+  "id": 4,
+  "name": "Fußkreisen",
+  "group": "Mobilität & Dehnung",
+  "reps": 15,
+  "secondsPerRep": 2,
+  "motion": "ankle-circles",
+  "targets": [
+    "Fuß und Sprunggelenk",
+    "Schienbein"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "steps": [
+    "Setz dich hin, stütz dich ab und heb beide Füße leicht an.",
+    "Bewege nur die Fußgelenke. Halte die Unterschenkel ruhig.",
+    "Zeichne mit den Zehen gleichmäßige Kreise."
+  ],
+  "phases": [
+    {
+      "name": "Im Uhrzeigersinn",
+      "cue": "Im Uhrzeigersinn"
+    },
+    {
+      "name": "Gegen den Uhrzeigersinn",
+      "cue": "Gegen den Uhrzeigersinn"
+    },
+    {
+      "name": "Beugen und strecken",
+      "cue": [
+        {
+          "at": 0,
+          "text": "Füße strecken"
+        },
+        {
+          "at": 0.5,
+          "text": "Zehen heranziehen"
+        }
+      ],
+      "steps": [
+        "Setz dich hin, stütz dich ab und heb beide Füße leicht an.",
+        "Bewege nur die Fußgelenke. Halte die Unterschenkel ruhig.",
+        "Zieh die Zehen langsam zu dir und streck die Füße wieder aus."
+      ]
+    }
+  ]
+}

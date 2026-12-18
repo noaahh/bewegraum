@@ -1,0 +1,31 @@
+{
+  "id": 19,
+  "name": "Seitliches Beinheben",
+  "group": "Beinrückseite & Hüfte",
+  "reps": 12,
+  "secondsPerRep": 3,
+  "perSide": true,
+  "sets": 2,
+  "motion": "side-leg-raise",
+  "targets": [
+    "Gesäß"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "steps": [
+    "Leg dich auf die Seite, das angezeigte Bein liegt oben.",
+    "Stütz den Kopf ab und halte die Hüften übereinander.",
+    "Heb das obere Bein gestreckt, Zehen nach vorn. Senke es langsam ab."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Bein heben"
+    },
+    {
+      "at": 0.5,
+      "text": "Bein senken"
+    }
+  ]
+}

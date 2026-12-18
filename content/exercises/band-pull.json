@@ -1,0 +1,32 @@
+{
+  "id": 27,
+  "name": "Band auseinanderziehen",
+  "group": "Rumpf & Haltung",
+  "reps": 10,
+  "secondsPerRep": 4,
+  "sets": 2,
+  "motion": "band-pull",
+  "targets": [
+    "Oberer Rücken",
+    "Schultern"
+  ],
+  "equipment": [
+    "Leichtes Band"
+  ],
+  "alternativeTo": 24,
+  "steps": [
+    "Stell dich aufrecht hin. Halte ein leichtes Band vor der Brust mit fast gestreckten Armen.",
+    "Zieh die Hände auseinander, bis die Arme seitlich auf Schulterhöhe sind.",
+    "Halte die Schultern tief und führe die Hände langsam zurück."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Band auseinanderziehen"
+    },
+    {
+      "at": 0.5,
+      "text": "Langsam nachgeben"
+    }
+  ]
+}

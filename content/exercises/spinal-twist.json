@@ -1,0 +1,22 @@
+{
+  "id": 9,
+  "name": "Rückenrotation",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "perSide": true,
+  "motion": "spinal-twist",
+  "targets": [
+    "Unterer Rücken",
+    "Gesäß"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Leg dich auf den Rücken, Arme seitlich ausgestreckt.",
+    "Zieh beide Knie an und lass sie zur angegebenen Seite sinken.",
+    "Lass beide Schultern auf der Matte und atme langsam aus."
+  ],
+  "cue": "Schultern am Boden lassen"
+}

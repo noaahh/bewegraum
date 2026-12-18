@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Stell dein Training aus Mobilitäts- und Kraftübungen zusammen. Mit 3D-Anleitungen und Timer, direkt im Browser.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <title>Bewegraum · Trainingsplan</title>
+  <style>
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <button class="brand" onclick="home()" aria-label="Bewegraum · Heute">
+        <!--mark-->
+        Bewegraum
+      </button>
+      <nav aria-label="Hauptnavigation">
+        <button id="program" onclick="home()">Heute</button>
+        <button id="routineNav" onclick="routines()">Routinen</button>
+        <button id="library" onclick="browse()">Übungen</button>
+        <button id="historyNav" onclick="showHistory()" aria-haspopup="dialog">Verlauf</button>
+      </nav>
+      <div class="tools">
+        <button class="round" id="audio" onclick="sound()"></button>
+        <button class="round" id="config" aria-haspopup="dialog" aria-label="Einstellungen" title="Einstellungen" onclick="settings()"></button>
+        <button id="profile" onclick="chooseProfile()"></button>
+        <button class="round" id="menuToggle" aria-label="Menü" aria-haspopup="dialog" onclick="openMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" tabindex="-1"></main>
+  <dialog aria-labelledby="panelTitle" closedby="any"></dialog>
+  <script></script>
+</body>
+</html>

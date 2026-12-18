@@ -1,0 +1,36 @@
+{
+  "id": 17,
+  "name": "Einbeinige Brücke",
+  "group": "Beinrückseite & Hüfte",
+  "reps": 8,
+  "secondsPerRep": 4,
+  "perSide": true,
+  "sets": 2,
+  "motion": "single-bridge",
+  "targets": [
+    "Gesäß",
+    "Oberschenkel hinten"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "steps": [
+    "Leg dich auf den Rücken. Stell den angegebenen Fuß auf und heb das andere Bein an.",
+    "Drück die Ferse in den Boden und heb die Hüfte. Das Becken bleibt waagrecht.",
+    "Halte oben zwei Sekunden und senke das Becken langsam ab."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Becken heben"
+    },
+    {
+      "at": 0.25,
+      "text": "Oben halten"
+    },
+    {
+      "at": 0.75,
+      "text": "Becken senken"
+    }
+  ]
+}

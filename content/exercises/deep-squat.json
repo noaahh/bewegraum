@@ -1,0 +1,29 @@
+{
+  "id": 0,
+  "name": "Tiefe Kniebeuge",
+  "group": "Mobilität & Dehnung",
+  "seconds": 60,
+  "motion": "deep-squat",
+  "targets": [
+    "Gesäß",
+    "Oberschenkel vorn",
+    "Innenschenkel",
+    "Fuß und Sprunggelenk"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Stell die Füße schulterbreit auf, Zehen leicht nach außen.",
+    "Sink tief in die Hocke. Lass die Fersen am Boden und die Brust aufrecht.",
+    "Streck die Arme nach vorn und verlagere dein Gewicht sanft von Seite zu Seite."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Gewicht nach links"
+    },
+    {
+      "at": 0.5,
+      "text": "Gewicht nach rechts"
+    }
+  ]
+}

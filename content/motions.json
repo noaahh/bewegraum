@@ -1,0 +1,142 @@
+{
+  "deep-squat": {
+    "rig": 0,
+    "camera": {"start": [48, 17], "detail": [9, 14]},
+    "pictogram": {"head": [25, 9], "body": "M21 17 13 30", "front": "M21 17H39 M13 30 27 26 22 39h5", "back": "M14 29 32 24 28 36h4"}
+  },
+  "hip-rotation": {
+    "rig": 1,
+    "camera": {"start": [24, 48], "detail": [0, 72]},
+    "pictogram": {"head": [21, 9], "body": "M20 17 20 32", "front": "M20 17 12 24 8 35 M20 32 30 37H16", "back": "M20 32 32 27 40 34 M20 17 28 22 32 27"}
+  },
+  "heel-sit": {
+    "rig": 2,
+    "camera": {"start": [72, 10], "detail": [96, 17]},
+    "pictogram": {"head": [24, 8], "body": "M24 16 24 31", "front": "M24 16 29 25 32 32 M24 31 36 34 21 38H15", "back": "M24 30 31 33 15 34"}
+  },
+  "toe-sit": {
+    "rig": 3,
+    "camera": {"start": [72, 10], "detail": [98, 11]},
+    "pictogram": {"head": [23, 7], "body": "M23 15 23 30", "front": "M23 15 29 24 31 31 M23 30 35 35 19 35 16 40", "back": "M22 30 31 32 15 32 12 37"}
+  },
+  "ankle-circles": {
+    "rig": 4,
+    "camera": {"start": [55, 25], "detail": [15, 45]},
+    "pictogram": {"head": [11, 10], "body": "M14 18 19 33", "front": "M14 18 10 30 6 34 M19 33 30 29 41 30 42 26", "back": "M19 33 29 22 37 23 38 19"}
+  },
+  "hamstring-stretch": {
+    "rig": 5,
+    "camera": {"start": [70, 19], "detail": [96, 8]},
+    "pictogram": {"head": [25, 16], "body": "M21 23 13 35", "front": "M21 23 36 30 M13 35H40V30", "back": "M13 35 37 31 36 27"}
+  },
+  "pigeon": {
+    "rig": 6,
+    "camera": {"start": [51, 38], "detail": [12, 69]},
+    "pictogram": {"head": [31, 10], "body": "M26 17 19 31", "front": "M26 17 33 25 36 36h4 M19 31 29 36H16", "back": "M19 31 5 36 M26 17 22 25 23 34"}
+  },
+  "hip-flexor": {
+    "rig": 7,
+    "camera": {"start": [68, 12], "detail": [37, 25]},
+    "pictogram": {"head": [24, 7], "body": "M23 15 22 28", "front": "M22 28H35V40h5 M23 15 28 21 34 24", "back": "M22 28 13 40H4"}
+  },
+  "side-lunge": {
+    "rig": 8,
+    "camera": {"start": [21, 16], "detail": [60, 36]},
+    "pictogram": {"head": [31, 12], "body": "M26 19 30 29", "front": "M26 19 21 27 18 39 M30 29 37 26 39 40h4", "back": "M30 29 7 40H4 M26 19 17 6"}
+  },
+  "spinal-twist": {
+    "rig": 9,
+    "camera": {"start": [15, 63], "detail": [0, 84]},
+    "pictogram": {"head": [7, 25], "body": "M15 25H28", "front": "M15 25 14 38 M28 25 31 35 42 34", "back": "M15 25 14 12 M28 25 34 30 43 29"}
+  },
+  "cat-cow": {
+    "rig": 10,
+    "camera": {"start": [72, 10], "detail": [96, 19]},
+    "pictogram": {"head": [40, 24], "body": "M33 20Q25 12 16 21", "front": "M33 20 34 36h4 M16 21 18 36H6", "back": "M16 21 23 32H11 M33 20 29 32h3"}
+  },
+  "calf-stretch": {
+    "rig": 11,
+    "camera": {"start": [68, 11], "detail": [92, 7]},
+    "pictogram": {"head": [29, 7], "body": "M25 15 20 28", "front": "M25 15H39 M20 28H30L28 40h5", "back": "M20 28 8 40h5", "support": "M41 6V41"}
+  },
+  "quad-stretch": {
+    "rig": 12,
+    "camera": {"start": [-61, 14], "detail": [-90, 8]},
+    "pictogram": {"head": [22, 8], "body": "M22 16 19 29", "front": "M22 16 26 24 34 25 M19 29 32 26 34 40h5", "back": "M19 29 10 39 10 24", "support": "M7 11V40"}
+  },
+  "calf-raise": {
+    "rig": 13,
+    "camera": {"start": [54, 13], "detail": [95, 8]},
+    "pictogram": {"head": [24, 6], "body": "M24 14V26", "front": "M24 14 30 19 39 17 M24 26V37l5 4", "back": "M24 26 18 36 22 40", "support": "M41 7V41"}
+  },
+  "single-calf-raise": {
+    "rig": 14,
+    "camera": {"start": [60, 12], "detail": [95, 12]},
+    "pictogram": {"head": [24, 6], "body": "M24 14V26", "front": "M24 14 30 19 39 17 M24 26V37l5 4", "back": "M24 26 15 32 9 25", "support": "M41 7V41"}
+  },
+  "seated-calf-raise": {
+    "rig": 15,
+    "camera": {"start": [56, 16], "detail": [91, 9]},
+    "pictogram": {"head": [18, 7], "body": "M18 15V28", "front": "M18 15 24 21 30 24 M18 28H32V37l5 4", "back": "M18 28 27 28 27 36 31 40", "support": "M11 15V41 M11 31H25V41"}
+  },
+  "step-down": {
+    "rig": 16,
+    "camera": {"start": [44, 12], "detail": [8, 12]},
+    "pictogram": {"head": [23, 6], "body": "M23 14 21 25", "front": "M23 14 14 17 7 16 M21 25 25 31 21 37h4", "back": "M21 25 31 32 33 41h4 M23 14 33 18 40 16", "support": "M10 39H28V43"}
+  },
+  "single-bridge": {
+    "rig": 17,
+    "camera": {"start": [64, 20], "detail": [92, 10]},
+    "pictogram": {"head": [6, 34], "body": "M14 34 26 25", "front": "M14 34H29 M26 25 36 23 39 35h5", "back": "M26 25 29 15 33 6"}
+  },
+  "hamstring-slide": {
+    "rig": 18,
+    "camera": {"start": [72, 13], "detail": [98, 24]},
+    "pictogram": {"head": [6, 33], "body": "M14 33 26 26", "front": "M14 33H29 M26 26 35 25 42 34 44 31", "back": "M26 26 35 21 40 30", "support": "M34 37H46"}
+  },
+  "side-leg-raise": {
+    "rig": 19,
+    "camera": {"start": [-74, 20], "detail": [-104, 46]},
+    "pictogram": {"head": [6, 32], "body": "M14 32H26", "front": "M14 32 18 26 21 32 M26 32 40 14", "back": "M26 32H44"}
+  },
+  "single-balance": {
+    "rig": 20,
+    "camera": {"start": [26, 13], "detail": [65, 14]},
+    "pictogram": {"head": [23, 6], "body": "M23 14V26", "front": "M23 14 13 20 5 18 M23 26V41h4", "back": "M23 26 34 25 33 35h4 M23 14 33 20 42 18"}
+  },
+  "dead-bug": {
+    "rig": 21,
+    "camera": {"start": [57, 30], "detail": [15, 65]},
+    "pictogram": {"head": [6, 33], "body": "M14 33H26", "front": "M14 33 14 14 M26 33 26 21H39", "back": "M14 33 3 17 M26 33 44 29"}
+  },
+  "side-plank": {
+    "rig": 22,
+    "camera": {"start": [78, 12], "detail": [104, 25]},
+    "pictogram": {"head": [8, 19], "body": "M16 23 28 28", "front": "M16 23 15 36H5 M28 28 39 36H28", "back": "M16 23 16 7 M28 28 41 33H32"}
+  },
+  "bird-dog": {
+    "rig": 23,
+    "camera": {"start": [58, 20], "detail": [96, 9]},
+    "pictogram": {"head": [35, 24], "body": "M28 24H16", "front": "M28 24 29 36h5 M16 24 4 16", "back": "M16 24 17 36H5 M28 24 44 17"}
+  },
+  "wall-angel": {
+    "rig": 24,
+    "camera": {"start": [25, 10], "detail": [0, 6]},
+    "pictogram": {"head": [24, 7], "body": "M24 15V27", "front": "M24 15H12V5 M24 27 21 40h-4", "back": "M24 15H36V5 M24 27 27 40h4", "support": "M7 4V41 M41 4V41"}
+  },
+  "heel-walk": {
+    "rig": 25,
+    "camera": {"start": [65, 17], "detail": [97, 30]},
+    "pictogram": {"head": [6, 33], "body": "M14 33 25 26", "front": "M14 33H27 M25 26 34 23 39 35h4", "back": "M25 26 29 16 33 26"}
+  },
+  "clamshell": {
+    "rig": 26,
+    "camera": {"start": [-80, 31], "detail": [-106, 47]},
+    "pictogram": {"head": [6, 28], "body": "M14 28H26", "front": "M14 28 17 22 21 28 M26 28 37 18 43 31", "back": "M26 28 37 35 43 31"}
+  },
+  "band-pull": {
+    "rig": 27,
+    "camera": {"start": [24, 20], "detail": [0, 5]},
+    "pictogram": {"head": [24, 7], "body": "M24 15V27", "front": "M24 15 6 20 M24 27 21 40h-4", "back": "M24 15 42 20 M24 27 27 40h4", "support": "M6 20H42"}
+  }
+}

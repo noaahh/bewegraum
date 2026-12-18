@@ -1,0 +1,30 @@
+{
+  "id": 15,
+  "name": "Wadenheben im Sitzen",
+  "group": "Waden & Achillessehne",
+  "reps": 12,
+  "secondsPerRep": 3,
+  "sets": 2,
+  "motion": "seated-calf-raise",
+  "targets": [
+    "Waden"
+  ],
+  "equipment": [
+    "Stuhl"
+  ],
+  "steps": [
+    "Setz dich auf einen Stuhl. Füße flach unter die Knie.",
+    "Leg die Hände locker auf die Knie. Heb beide Fersen langsam an.",
+    "Halte die Zehen am Boden und senke die Fersen kontrolliert ab."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Fersen heben"
+    },
+    {
+      "at": 0.5,
+      "text": "Langsam absenken"
+    }
+  ]
+}

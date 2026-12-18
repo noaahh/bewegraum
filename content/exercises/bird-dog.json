@@ -1,0 +1,34 @@
+{
+  "id": 23,
+  "name": "Bird Dog",
+  "group": "Rumpf & Haltung",
+  "reps": 8,
+  "secondsPerRep": 4,
+  "perSide": true,
+  "sets": 2,
+  "motion": "bird-dog",
+  "targets": [
+    "Unterer Rücken",
+    "Bauch",
+    "Gesäß"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "synced",
+  "steps": [
+    "Vierfüßler, Hände unter den Schultern und Knie unter den Hüften.",
+    "Streck das angegebene Bein nach hinten und den Gegenarm nach vorn.",
+    "Halte das Becken gerade und den Rücken ruhig. Bring Hand und Knie zurück."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Arm und Gegenbein strecken"
+    },
+    {
+      "at": 0.5,
+      "text": "Zurück zur Mitte"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 13,
+  "name": "Beidbeiniges Wadenheben",
+  "group": "Waden & Achillessehne",
+  "reps": 12,
+  "secondsPerRep": 6,
+  "sets": 2,
+  "motion": "calf-raise",
+  "targets": [
+    "Waden"
+  ],
+  "equipment": [
+    "Wand"
+  ],
+  "steps": [
+    "Stell dich hüftbreit auf ebenen Boden. Stütz dich leicht an der Wand ab.",
+    "Heb beide Fersen in drei Sekunden. Die Knie bleiben gestreckt.",
+    "Senke die Fersen in drei Sekunden. Bei Zwicken an der Achillessehne sofort stoppen."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Fersen heben"
+    },
+    {
+      "at": 0.5,
+      "text": "Langsam absenken"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": 24,
+  "name": "Wandengel",
+  "group": "Rumpf & Haltung",
+  "reps": 10,
+  "secondsPerRep": 4,
+  "sets": 2,
+  "motion": "wall-angel",
+  "targets": [
+    "Schultern",
+    "Oberer Rücken",
+    "Brust"
+  ],
+  "equipment": [
+    "Wand"
+  ],
+  "steps": [
+    "Lehn Kopf und Rücken sanft an die Wand. Füße etwas vor der Wand.",
+    "Heb die Arme in W-Form, Handrücken zur Wand.",
+    "Schieb die Arme langsam über den Kopf und zurück. Halte die Rippen unten."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Arme hochschieben"
+    },
+    {
+      "at": 0.5,
+      "text": "Arme senken"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": 21,
+  "name": "Dead Bug",
+  "group": "Rumpf & Haltung",
+  "reps": 8,
+  "secondsPerRep": 4,
+  "perSide": true,
+  "sets": 2,
+  "motion": "dead-bug",
+  "targets": [
+    "Bauch"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "synced",
+  "steps": [
+    "Rückenlage, Arme nach oben. Heb beide Beine mit rechtwinklig gebeugten Knien.",
+    "Drück den unteren Rücken sanft in die Matte. Streck beim Ausatmen das angegebene Bein und den Gegenarm bodennah aus.",
+    "Kehre beim Einatmen zur Mitte zurück."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Ausatmen · Lang machen"
+    },
+    {
+      "at": 0.5,
+      "text": "Einatmen · Zurück"
+    }
+  ]
+}

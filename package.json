@@ -1,0 +1,22 @@
+{
+  "name": "bewegraum",
+  "private": true,
+  "description": "Guided mobility and stretching sessions with 3D demonstrations and a timer, in one offline HTML file.",
+  "dependencies": {
+    "qrcode-generator": "1.4.4",
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "esbuild": "0.27.7"
+  },
+  "scripts": {
+    "check": "bun scripts/catalog.cjs",
+    "exercise": "bun scripts/exercise.cjs",
+    "build": "bun scripts/build.cjs",
+    "test": "bun run build && playwright test",
+    "demo": "bun run build && bun scripts/demo.cjs",
+    "tv": "bun run build && bun scripts/tv-server.cjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+{
+  "id": 3,
+  "name": "Zehensitz",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "motion": "toe-sit",
+  "targets": [
+    "Fuß und Sprunggelenk"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Knie auf der Matte und stell die Zehen beider Füße auf.",
+    "Setz dich vorsichtig Richtung Fersen zurück.",
+    "Halte den Oberkörper aufrecht und dosiere den Druck auf die Zehen."
+  ],
+  "cue": "Zehen aufstellen"
+}

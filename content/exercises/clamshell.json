@@ -1,0 +1,32 @@
+{
+  "id": 26,
+  "name": "Muschel",
+  "group": "Beinrückseite & Hüfte",
+  "reps": 12,
+  "secondsPerRep": 3,
+  "perSide": true,
+  "sets": 2,
+  "motion": "clamshell",
+  "targets": [
+    "Gesäß"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "alternativeTo": 19,
+  "steps": [
+    "Leg dich auf die Seite, das angegebene Bein oben. Beuge beide Knie.",
+    "Lass die Füße zusammen und öffne das obere Knie langsam.",
+    "Halte das Becken still und senke das Knie kontrolliert."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Knie öffnen"
+    },
+    {
+      "at": 0.5,
+      "text": "Knie schließen"
+    }
+  ]
+}

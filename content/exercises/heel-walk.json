@@ -1,0 +1,32 @@
+{
+  "id": 25,
+  "name": "Fersenschritte",
+  "group": "Beinrückseite & Hüfte",
+  "reps": 6,
+  "secondsPerRep": 5,
+  "sets": 2,
+  "motion": "heel-walk",
+  "targets": [
+    "Oberschenkel hinten",
+    "Gesäß"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "alternativeTo": 18,
+  "steps": [
+    "Leg dich auf den Rücken, Füße aufgestellt. Heb das Becken leicht.",
+    "Wandere mit den Fersen abwechselnd in kleinen Schritten nach vorn.",
+    "Geh genauso zurück. Halte die Hüfte ruhig."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Kleine Schritte nach vorn"
+    },
+    {
+      "at": 0.5,
+      "text": "Zurückwandern"
+    }
+  ]
+}

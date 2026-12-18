@@ -1,0 +1,29 @@
+{
+  "id": 8,
+  "name": "Seitlicher Ausfallschritt",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "perSide": true,
+  "motion": "side-lunge",
+  "targets": [
+    "Innenschenkel",
+    "Gesäß",
+    "Oberer Rücken"
+  ],
+  "breathing": "synced",
+  "steps": [
+    "Stell dich breit hin und beuge das angezeigte Knie. Das andere Bein bleibt lang.",
+    "Schieb den Po zurück und stütz die Gegenhand innen neben dem gebeugten Fuß ab.",
+    "Dreh die Brust zum gebeugten Bein und streck den freien Arm nach oben. Dreh langsam zurück."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Brust aufdrehen"
+    },
+    {
+      "at": 0.5,
+      "text": "Zurück zur Mitte"
+    }
+  ]
+}

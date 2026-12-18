@@ -1,0 +1,31 @@
+{
+  "id": 1,
+  "name": "90/90-Hüftrotation",
+  "group": "Mobilität & Dehnung",
+  "seconds": 60,
+  "motion": "hip-rotation",
+  "targets": [
+    "Hüftbeuger",
+    "Gesäß",
+    "Innenschenkel"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Setz dich mit aufgestellten Füßen hin. Stütz dich hinten mit den Händen ab.",
+    "Lass beide Knie nach rechts sinken, bis beide Beine etwa rechtwinklig gebeugt sind.",
+    "Führe die Knie durch die Mitte nach links. Wechsle langsam weiter."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Knie nach links"
+    },
+    {
+      "at": 0.5,
+      "text": "Knie nach rechts"
+    }
+  ]
+}

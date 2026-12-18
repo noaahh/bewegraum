@@ -1,0 +1,22 @@
+{
+  "id": 6,
+  "name": "Taube",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "perSide": true,
+  "motion": "pigeon",
+  "targets": [
+    "Gesäß",
+    "Hüftbeuger"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Bring aus dem Vierfüßler ein Knie nach vorn, den Fuß zur anderen Hüfte.",
+    "Streck das andere Bein nach hinten. Stütz dich auf beide Hände.",
+    "Senke das Becken nur sanft."
+  ],
+  "cue": "Vorderes Knie ablegen"
+}

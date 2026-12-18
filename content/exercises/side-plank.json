@@ -1,0 +1,23 @@
+{
+  "id": 22,
+  "name": "Seitstütz",
+  "group": "Rumpf & Haltung",
+  "seconds": 20,
+  "perSide": true,
+  "sets": 2,
+  "motion": "side-plank",
+  "targets": [
+    "Bauch",
+    "Gesäß"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Leg dich auf die angegebene Seite. Ellbogen unter die Schulter, Knie gebeugt.",
+    "Drück Unterarm und Knie in die Matte. Heb das Becken an.",
+    "Halte Schulter, Hüfte und Knie in einer Linie. Die Hüften bleiben übereinander."
+  ],
+  "cue": "Hüfte oben halten"
+}

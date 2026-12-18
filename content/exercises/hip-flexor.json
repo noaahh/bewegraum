@@ -1,0 +1,21 @@
+{
+  "id": 7,
+  "name": "Hüftbeuger dehnen",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "perSide": true,
+  "motion": "hip-flexor",
+  "targets": [
+    "Hüftbeuger"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Setz das angezeigte Knie auf die Matte, den anderen Fuß weit nach vorn.",
+    "Spann den Po leicht an und zieh das Schambein zum Bauchnabel.",
+    "Schieb das Becken etwas vor, bis du den Zug vorn an der hinteren Hüfte spürst."
+  ],
+  "cue": "Becken sanft vorschieben"
+}

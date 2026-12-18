@@ -1,0 +1,23 @@
+{
+  "id": 20,
+  "name": "Einbeinstand",
+  "group": "Beinrückseite & Hüfte",
+  "seconds": 30,
+  "perSide": true,
+  "sets": 2,
+  "motion": "single-balance",
+  "targets": [
+    "Fuß und Sprunggelenk",
+    "Gesäß"
+  ],
+  "equipment": [
+    "Wand"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Stell dich barfuß neben eine Wand und verlagere das Gewicht aufs angegebene Bein.",
+    "Heb den anderen Fuß an. Lass das Standknie leicht gebeugt.",
+    "Halte das Becken gerade und schau auf einen festen Punkt."
+  ],
+  "cue": "Becken waagrecht halten"
+}

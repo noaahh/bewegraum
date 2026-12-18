@@ -1,0 +1,31 @@
+{
+  "id": 10,
+  "name": "Katze und Kuh",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "motion": "cat-cow",
+  "targets": [
+    "Oberer Rücken",
+    "Unterer Rücken",
+    "Bauch"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "synced",
+  "steps": [
+    "Komm in den Vierfüßler. Hände unter die Schultern, Knie unter die Hüften.",
+    "Atme aus, runde den Rücken und zieh das Kinn ein.",
+    "Atme ein, senke den Bauch leicht und heb den Blick."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Ausatmen · Rücken rund"
+    },
+    {
+      "at": 0.5,
+      "text": "Einatmen · Rücken senken"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bewegraum · Am TV</title>
+<link rel="icon" href="mark.svg">
+<style>
+@font-face{font-family:'DM Sans';src:url('dm-sans.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+body{font:16px/1.5 'DM Sans',system-ui,sans-serif;color:#181818;background:white;margin:auto;max-width:510px;padding:0 20px calc(40px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;gap:6px;font-size:21px;letter-spacing:-.055em;font-weight:630;border-bottom:1px solid #e9e9e9;padding:15px 0}
+header img{width:33px}
+header small{font-size:14px;font-weight:450;letter-spacing:0;margin-left:auto}
+h1{font-size:34px;font-weight:550;line-height:1.12;letter-spacing:-.045em;overflow-wrap:anywhere;margin:26px 0 18px}
+h2{font-size:20px;font-weight:540}
+p,small{color:#686868}
+output{display:block;text-align:center;font-size:70px;font-weight:390;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+button{cursor:pointer;background:#f1f1f1;color:#222;border:0;border-radius:26px;padding:12px 18px;font:inherit;font-size:15px;font-weight:500;min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background 120ms ease-out}
+button:disabled{opacity:.45}
+.primary,.selected{background:#181818;color:white}
+.primary{width:100%;margin:16px 0 8px;min-height:50px;font-size:16px}
+.row{display:flex;gap:8px;margin:10px 0}
+.row>*{flex:1;font-size:14px;padding-inline:10px}
+.planButton{display:flex;align-items:center;width:100%;text-align:left;gap:10px;padding:20px 0;border-radius:0;border-top:1px solid #e9e9e9;background:white;font-size:17px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.planButton small{white-space:nowrap;margin-left:auto;font-weight:440;letter-spacing:0}
+.planButton:after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid #929292;border-width:1.5px 1.5px 0 0;margin:0 6px 0 8px}
+.item{border-bottom:1px solid #e9e9e9;padding:16px 0;font-weight:510}
+.item label{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:420;color:#686868;margin:12px 0}
+.item input{width:82px;padding:9px;border:1px solid #dbdbdb;border-radius:10px;font:inherit;color:#181818;font-size:16px}
+.item+button{margin-top:20px}
+#notice{color:#686868;font-size:14px}
+button:focus-visible,input:focus-visible{outline:2px solid #222;outline-offset:3px}
+button:active{background:#e5e5e5;transition-duration:0s}
+.primary:active,.selected:active{background:#505050}
+.readout{padding:16px 0;text-align:center;border-block:1px solid #e9e9e9}
+.readout p{margin:6px 0;color:#222}
+.readout small,.readout p{display:block;min-height:1.5em}
+kbd:before{content:attr(data-key)}
+kbd{margin-left:8px;border:1px solid #ddd;border-radius:5px;font:500 12px/1 system-ui;padding:3px 5px;vertical-align:middle}
+@media(hover:none) and (pointer:coarse){kbd{display:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<header><img alt="" src="mark.svg"> Bewegraum <small>Am TV</small></header>
+<p id="notice" role="status">Verbinde …</p>
+<main></main>
+<script>
+const el=s=>document.querySelector(s)
+function esc(text){
+ const x=document.createElement('span')
+ x.textContent=text
+ return x.innerHTML.replaceAll('"','&quot;')
+}
+// Leaving an amount field can submit its change in the same tap as Start.
+let pending=Promise.resolve(),previous='',refreshing=false
+function send(command){
+ pending=pending.then(async()=>{
+  const r=await fetch(command,{method:'POST',signal:AbortSignal.timeout(3500)})
+  if(!r.ok)throw Error()
+ }).catch(()=>{
+  el('#notice').textContent='Verbindung unterbrochen. Bitte erneut versuchen.'
+  previous=''
+ })
+}
+function button(text,cmd,cls=''){
+ return `<button class="${cls}" data-command="${cmd}">${text}</button>`
+}
+function planView(plan){
+ if(!plan.items.length)return '<p>Keine Übungen ausgewählt.</p>'+button('Andere Session wählen','home')
+ return `<p>${plan.duration} · ${plan.items.length} ${plan.items.length===1?'Übung':'Übungen'}</p>
+  <p>Bereitlegen · ${esc(plan.equipment)}</p>
+  ${button('Session starten','start','primary')}
+  ${plan.items.map((m,n)=>`<article class="item">
+   ${n+1}. ${esc(m.name)}
+   <label>${m.reps?'Wiederholungen':'Sekunden'}${m.side?' je Seite':''}
+    <input aria-label="${esc(m.name)} Menge" type="number" required min="${m.reps?1:5}" max="${m.reps?50:300}" value="${m.n}" data-dose="${n}">
+   </label>
+   <div class="row">${m.alternative?button('Ersetzen','swap-'+n):''}${button('Entfernen','remove-'+n)}</div>
+  </article>`).join('')}
+  ${button('Andere Session wählen','home')}`
+}
+function content(s){
+ if(s.confirmStart)return `<p>Das pausierte Training wird beendet. Abgeschlossene Intervalle bleiben gespeichert.</p>
+  ${button('Neue Session starten','confirmStart','primary')}${button('Training fortsetzen','resume')}`
+ if(s.plan)return planView(s.plan)
+ if(s.screen==='complete')return `<p>Dein Training ist beendet.</p>
+  ${s.feedback?`<h2>Wie war das Training?</h2>
+   <div class="row">${['Zu leicht','Genau richtig','Zu schwer'].map((t,i)=>button(t,'rate'+i,s.rating===i?'selected':'')).join('')}</div>`:''}
+  ${button('Zurück zu Heute','home','primary')}`
+ if(s.screen==='workout')return `<section class="readout">
+   <small id="phase"></small><output></output><p id="cue"></p><small id="progress"></small>
+  </section>
+  ${button(s.running?'Pause':'Fortsetzen','toggle','primary')}
+  <div class="row">${button('Zurück','prev')}${button('Übung überspringen','next')}</div>
+  ${!s.running?`<div class="row">${button('Anleitung anhören','instruction')}
+   ${s.canReplace?button('Alternative wählen','replace'):''}</div>
+   <div class="row">${button('Training beenden','finish')}${button('Zu Heute','home')}</div>`:''}
+  ${button(s.sound?'Ton aus':'Ton an','sound')}`
+ return `${s.canResume?button('Training fortsetzen','resume','primary'):''}
+  ${s.plans.map(p=>button(`<span>${esc(p.name)}</span><small>${p.duration}</small>`,p.command,'planButton')).join('')}`
+}
+function remoteKeys(){
+ const keys={toggle:['Space','Leertaste'],prev:['ArrowLeft','←'],next:['ArrowRight','→'],sound:['M','M'],
+  start:['Enter','↵'],resume:['Enter','↵'],home:['H','H'],instruction:['I','I'],rate0:['1','1'],rate1:['2','2'],rate2:['3','3']}
+ let n=0
+ for(const button of document.querySelectorAll('button[data-command]')){
+  let shortcut=keys[button.dataset.command]
+  if(button.matches('.planButton')&&n<9){
+   n++
+   shortcut=[String(n),String(n)]
+  }
+  if(!shortcut)continue
+  const cap=document.createElement('kbd')
+  cap.setAttribute('aria-hidden','true')
+  cap.dataset.key=shortcut[1]
+  button.setAttribute('aria-keyshortcuts',shortcut[0])
+  button.append(cap)
+ }
+}
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input'))return
+ const key=e.key===' '?'Space':e.key.length===1?e.key.toUpperCase():e.key
+ if((key==='Space'||key==='Enter')&&e.target.matches('button'))return
+ const target=Array.from(document.querySelectorAll('button[aria-keyshortcuts]:enabled')).find(b=>b.getAttribute('aria-keyshortcuts')===key)
+ if(!target)return
+ e.preventDefault()
+ if(!e.repeat)target.click()
+})
+function update(s){
+ if(!s){
+  el('#notice').textContent='Warte auf TV …'
+  document.querySelectorAll('button,input').forEach(b=>b.disabled=true)
+  previous=''
+  return
+ }
+ const locked=s.dialog&&!s.confirmStart
+ el('#notice').textContent=locked?'Bitte den Dialog am TV schließen.':'Mit dem TV verbunden'
+ // The timer changes every second. Keep the controls mounted during playback.
+ const {time,phase,cue,progress,...controls}=s
+ const key=JSON.stringify(controls)
+ if(key!==previous){
+  if(s.plan&&!s.dialog&&document.activeElement?.matches('input'))return
+  previous=key
+  el('main').innerHTML=`<h1>${esc(s.name)}</h1>`+content(s)
+  document.querySelectorAll('button,input').forEach(b=>b.disabled=locked)
+  if(!locked&&s.shortcuts&&!s.confirmStart)remoteKeys()
+ }
+ if(el('output')){
+  el('output').textContent=time
+  el('#phase').textContent=phase
+  el('#cue').textContent=cue
+  el('#progress').textContent=progress
+ }
+}
+el('main').onchange=e=>{
+ const input=e.target
+ if(input.matches('[data-dose]')&&input.reportValidity())send('dose-'+input.dataset.dose+'-'+input.valueAsNumber)
+}
+el('main').onclick=e=>{
+ const command=e.target.closest('button')?.dataset.command
+ if(!command)return
+ if(command==='start'&&el('input:invalid')){el('input:invalid').reportValidity();return}
+ send(command)
+}
+async function refresh(){
+ if(refreshing)return
+ refreshing=true
+ let s
+ try{s=await(await fetch('status',{signal:AbortSignal.timeout(2500)})).json()}catch{}
+ refreshing=false
+ update(s)
+}
+send('connect')
+pending.then(refresh)
+setInterval(refresh,500)
+</script></html>

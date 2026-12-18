@@ -1,0 +1,76 @@
+const {test,expect}=require('@playwright/test')
+const {pathToFileURL}=require('node:url')
+const {exercises}=require('../scripts/catalog.cjs').loadCatalog()
+const fullPlanSize=exercises.filter(m=>!m.libraryOnly&&m.alternativeTo==null).length
+test.beforeEach(async ({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-18T12:00:00'))
+ await page.goto(pathToFileURL(process.cwd()+'/index.html').href)
+})
+test('session selection on phone and desktop',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await expect(page).toHaveScreenshot('today-phone.png')
+ await page.setViewportSize({width:1366,height:940})
+ await expect(page).toHaveScreenshot('today.png')
+})
+test('28 exercises in three views, with no clipped joints',async({page})=>{
+ await page.setViewportSize({width:1440,height:1120})
+ await page.evaluate(()=>{
+ if(!engine)throw Error('Missing renderer')
+ const sheet=document.createElement('canvas');sheet.width=1440;sheet.height=1120
+ let ctx=sheet.getContext('2d');ctx.fillStyle='#f6f9f8';ctx.fillRect(0,0,1440,1120)
+ for(let i=0;i<28;i++)for(let n=0;n<3;n++){
+ let a=engine(i,n===0?0:.5,i===11?1:0,false,...[camera(i,false),[Math.PI/2,0],[0,Math.PI/2]][n],156,156)
+ let p=pose(i,n===0?0:.5,i===11?1:0);for(let joint of [p.head,p.root,...p.limbs.flatMap(l=>[l.e,l.k,l.a,l.w,l.s])]){let point=joint.clone().project(engine.camera);if(!(Math.max(Math.abs(point.x),Math.abs(point.y))<1))throw Error(moves[i].name)}
+ let x=i%4*360+n*120,y=Math.floor(i/4)*160
+ ctx.drawImage(a,x,y,120,120);ctx.fillStyle='#123';if(!n)ctx.fillText(moves[i].name,x+8,y+137)
+ }
+ document.body.replaceChildren(sheet)
+ })
+ await expect(page.locator('canvas')).toHaveScreenshot('poses.png')
+})
+test('phone, presets, drag, slow preview and workout',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.locator('.editPlan').click()
+ await page.getByRole('button',{name:'Übungen kennenlernen'}).click()
+ await page.evaluate(()=>{demo=false;preview=0;paintLearning()})
+ await page.locator("summary").click()
+ for(let label of ['Vorne','Seite','Oben','Auto']){
+ await page.getByRole('button',{name:label,exact:true}).click()
+ expect(await page.evaluate(()=>$('.art canvas').width>250&&$('.art canvas').toDataURL().length>4000)).toBe(true)
+ }
+ await page.locator("summary").click();await expect(page).toHaveScreenshot("phone.png")
+ await page.mouse.move(150,280);await page.mouse.down();await page.mouse.move(190,290);await page.mouse.up()
+ expect(await page.evaluate(()=>angle!==null)).toBe(true)
+ await page.locator("summary").click()
+ await page.getByText('½×').click()
+ expect(await page.evaluate(()=>slow&&demo)).toBe(true)
+ await page.getByRole('button',{name:'Zur Session',exact:true}).click()
+ await page.getByRole('button',{name:'Session starten',exact:true}).click()
+ expect(await page.evaluate(()=>run&&!slow)).toBe(true)
+ await page.click('.primary')
+ await page.keyboard.press('Escape')
+ await page.evaluate(()=>{selectPrepared(3);startDraft(false,true);toggle();for(let p=0;p<queue.length;p++){go(p);if(document.body.scrollWidth>390||!$('.cue').textContent)throw Error(queue[p].name)}})
+})
+test('minimal player and secondary information',async({page})=>{
+ await page.setViewportSize({width:1280,height:860})
+ await page.click('#routineNav')
+ await page.getByRole('button',{name:'Ganzes Programm ansehen'}).click()
+ await page.getByRole('button',{name:'Session starten',exact:true}).click()
+ await page.evaluate(()=>{elapsed=5000;toggle();demo=false;preview=0;paint()})
+ await expect(page).toHaveScreenshot('player.png')
+ await page.click('.instruction')
+ await expect(page.locator('dialog li')).toHaveCount(3)
+ await page.keyboard.press('Escape')
+ await page.click('.position')
+ await expect(page.locator('.route')).toHaveCount(fullPlanSize)
+ await page.locator('.route').nth(1).click()
+ await expect(page.locator('h2')).toHaveText('90/90-Hüftrotation')
+ await page.click('#library')
+ await expect(page.locator('.card')).toHaveCount(exercises.length)
+ await page.locator('.card').first().click()
+ await page.click('#config')
+ await expect(page.locator('#hip')).toHaveCount(0)
+ await page.evaluate(()=>localStorage.laufraum=JSON.stringify({spareHip:true,rest:15}))
+ await page.reload()
+ expect(await page.evaluate(()=>{const list=preparedPlan(3).ids;return [list.length,list.includes(6),list.includes(19),prefs.rest]})).toEqual([fullPlanSize,true,true,15])
+})

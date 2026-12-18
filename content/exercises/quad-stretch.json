@@ -1,0 +1,25 @@
+{
+  "id": 12,
+  "name": "Oberschenkel an der Wand",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "perSide": true,
+  "motion": "quad-stretch",
+  "targets": [
+    "Oberschenkel vorn",
+    "Hüftbeuger"
+  ],
+  "equipment": [
+    "Matte",
+    "Wand",
+    "Polster",
+    "Stuhl"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Leg ein Polster an die Wand. Knie mit dem angegebenen Bein darauf, Schienbein an der Wand nach oben.",
+    "Stell den anderen Fuß vorn auf. Halt dich an einem stabilen Stuhl fest.",
+    "Richte dich langsam auf und spann den Po leicht an."
+  ],
+  "cue": "Oberkörper aufrichten"
+}

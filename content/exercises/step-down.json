@@ -1,0 +1,32 @@
+{
+  "id": 16,
+  "name": "Von der Stufe absenken",
+  "group": "Knie",
+  "reps": 10,
+  "secondsPerRep": 4,
+  "perSide": true,
+  "sets": 2,
+  "motion": "step-down",
+  "targets": [
+    "Oberschenkel vorn",
+    "Gesäß"
+  ],
+  "equipment": [
+    "Niedrige Stufe"
+  ],
+  "steps": [
+    "Stell dich mit dem angegebenen Fuß an die Vorderkante einer niedrigen Stufe.",
+    "Beuge das Standbein drei Sekunden lang. Knie über den Zehen, Becken waagrecht.",
+    "Tipp mit der freien Ferse vor der Stufe auf und drück dich wieder hoch."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Langsam absenken"
+    },
+    {
+      "at": 0.75,
+      "text": "Wieder hochdrücken"
+    }
+  ]
+}

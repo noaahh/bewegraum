@@ -1,0 +1,32 @@
+{
+  "id": 18,
+  "name": "Gleitende Beinbeuger",
+  "group": "Beinrückseite & Hüfte",
+  "reps": 6,
+  "secondsPerRep": 5,
+  "sets": 2,
+  "motion": "hamstring-slide",
+  "targets": [
+    "Oberschenkel hinten",
+    "Gesäß"
+  ],
+  "equipment": [
+    "Handtuch",
+    "Glatter Boden"
+  ],
+  "steps": [
+    "Leg dich auf den Rücken. Stell die Fersen auf ein Handtuch auf glattem Boden.",
+    "Heb das Becken leicht an und schieb beide Fersen langsam weg.",
+    "Zieh sie wieder heran. Halte den Weg kurz und hör vor einem Krampf auf."
+  ],
+  "cue": [
+    {
+      "at": 0,
+      "text": "Fersen wegschieben"
+    },
+    {
+      "at": 0.5,
+      "text": "Fersen heranziehen"
+    }
+  ]
+}

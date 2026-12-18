@@ -1,0 +1,20 @@
+{
+  "id": 5,
+  "name": "Beinrückseite dehnen",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "motion": "hamstring-stretch",
+  "targets": [
+    "Oberschenkel hinten"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "steady",
+  "steps": [
+    "Setz dich mit langen Beinen hin und zieh die Zehen zu dir.",
+    "Kippe aus der Hüfte nach vorn. Halte den Rücken lang.",
+    "Lass die Hände auf den Beinen ruhen und atme ruhig weiter."
+  ],
+  "cue": "Rücken lang halten"
+}
