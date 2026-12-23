@@ -48,7 +48,7 @@ test('arrows select a session and restore the chosen row, search keeps typing lo
  await expect(page.locator('.planRow').nth(1)).toContainText('10')
  await press(page,'Escape')
  await expect(page.locator('.editPlan')).toBeFocused()
- await press(page,'r','8','Escape')
+ await press(page,'r','9','Escape')
  await expect(page.locator('.area').nth(3)).toBeFocused()
  await press(page,'u','/')
  await page.keyboard.type('Wandengel')

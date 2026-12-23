@@ -61,6 +61,22 @@
       "name": "Ganzes Programm",
       "description": "Alle fünf Bereiche in einer Session.",
       "ids": "all"
+    },
+    {
+      "name": "5 Dehnungen am Schreibtisch",
+      "description": "Jede Dehnung zweimal 30 Sekunden, im Wechsel: erst im Sitzen, dann im Stehen, zuletzt auf der Matte.",
+      "ids": [
+        1000,
+        1001,
+        1000,
+        1001,
+        1003,
+        1004,
+        1003,
+        1004,
+        1002,
+        1002
+      ]
     }
   ]
 }

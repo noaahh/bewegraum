@@ -4,6 +4,7 @@
 
 - `Heute` shows the current plan: a paused workout first, then a pinned routine, then the first prepared session. `Training starten` begins it. `Anpassen` changes amounts or swaps exercises for this session only.
 - `Routinen` holds the prepared sessions and your own. `Übungen` is the library, where each exercise has steps, a rotatable 3D figure, slow motion and an `Ausprobieren` trial.
+- The voice explains each exercise before its clock starts, gives the form cues first and encourages you toward the end. A second side or round only gets a short reminder. Turn off `Übungen vor dem Start erklären` once you know the exercises.
 - Pausing keeps the figure in view. `Optionen` lets you skip, replace or finish early. Completed intervals always count.
 - `Einstellungen` covers camera motion, breathing cues, rest between exercises and written steps instead of the 3D figure.
 

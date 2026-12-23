@@ -1,0 +1,40 @@
+{
+  "id": 1002,
+  "name": "Hüftbeuger mit Armzug",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "perSide": true,
+  "motion": "hip-flexor-reach",
+  "targets": [
+    "Hüftbeuger",
+    "Bauch"
+  ],
+  "equipment": [
+    "Matte"
+  ],
+  "breathing": "steady",
+  "libraryOnly": true,
+  "steps": [
+    "Setz das angezeigte Knie auf die Matte, den anderen Fuß weit nach vorn.",
+    "Spann den Po an und lass das Becken gerade nach vorn und unten sinken.",
+    "Zieh beide Arme nach oben und leicht nach hinten. Leichter: Becken höher lassen und dich festhalten."
+  ],
+  "cue": "Becken tief, Arme lang nach oben",
+  "voice": {
+    "setup": [
+      "Linkes Knie auf die Matte, rechter Fuß weit nach vorn.",
+      "Po anspannen und das Becken gerade nach vorn und tief sinken lassen.",
+      "Dann beide Arme lang nach oben und leicht nach hinten."
+    ],
+    "again": "Linkes Knie auf die Matte, Becken tief, Arme hoch.",
+    "hold": [
+      "Das Becken zeigt gerade nach vorn.",
+      "Es zieht links vorn an der Hüfte. Wackelt es, halt dich fest."
+    ],
+    "push": [
+      "Kleine Atemzüge. Im Ausatmen sinkt das Becken tiefer.",
+      "Arme noch länger, Blick nach oben.",
+      "Zieh, zieh, zieh. Noch ein Stück."
+    ]
+  }
+}

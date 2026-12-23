@@ -2,6 +2,7 @@ import {state} from '../state.js'
 import {activeMove, blocks, exerciseTips, moveList, moves, pairs, programMoves, regions} from '../data.js'
 import {bindLibrary, bindScene, display, mediaElement, stopPreview, thumbnail, viewMenu} from '../scene/viewer.js'
 import {coaching} from './cues.js'
+import {dueLine, introduction, lineAt, restart, restTime, speak} from './voice.js'
 import {profileBadge, profileKey} from './profiles.js'
 import {alternativeButton, customMove, guide, recordInterval} from './extras.js'
 import {htmlText, routines} from './routines.js'
@@ -27,7 +28,7 @@ export function loadPrefs(){
  const prefs={voice:true,rest:8}
  try{
   const saved=JSON.parse(localStorage.getItem(profileKey('laufraum')))||{}
-  const keys=['voice','rest','short','breathe','personal','routines','countdown','cameraMotion','writtenSteps','shortcuts','pinned']
+  const keys=['voice','explain','rest','short','breathe','personal','routines','countdown','cameraMotion','writtenSteps','shortcuts','pinned']
   for(const key of [...keys,...pairs.map(([base])=>base)]){
    if(saved[key]!==undefined)prefs[key]=saved[key]
   }
@@ -36,23 +37,26 @@ export function loadPrefs(){
 }
 export function save(){try{localStorage.setItem(profileKey('laufraum'),JSON.stringify(state.prefs))}catch{}}
 export function sound(toggle=true){if(toggle){state.prefs.voice=!state.prefs.voice;save();say(state.prefs.voice?'Ton an':'')}let b=$('#audio');b.innerHTML=icon(state.prefs.voice?'sound':'mute');b.title=state.prefs.voice?'Ton ausschalten':'Ton einschalten';b.setAttribute('aria-label',b.title)}
-export function say(txt,requested=false){if(!window.speechSynthesis)return;speechSynthesis.cancel();if(txt&&(requested||state.prefs.voice)){let m=new SpeechSynthesisUtterance(txt);m.lang='de-DE';speechSynthesis.speak(m)}}
+export function say(text,requested=false){if(window.speechSynthesis)speak(requested||state.prefs.voice?text:'',true)}
 export function build(){
 state.ids=state.single!==null?[state.single]:state.routine?[...state.routine.ids]:programMoves.filter(m=>state.block<0||state.block===m.b).map(m=>activeMove(m.i)).filter(i=>!state.prefs.personal?.[i]?.skip)
 state.queue=[]
 state.ids.forEach((i,index)=>{
 let m=state.routine?planMove(state.routine,index):customMove(i)
+const rounds=state.ids.filter(id=>id===i).length
+m.round=rounds>1?'Runde '+state.ids.slice(0,index+1).filter(id=>id===i).length+'/'+rounds:''
 for(let set=1;set<=m.sets;set++)for(const side of m.side?['Links','Rechts']:['']){
+ const again=state.queue.some(q=>q.i===i)
  for(let phase=0;phase<(m.phases.length||1);phase++){
   const label=intervalLabel(m,side,phase,set)
-  const rest=state.queue.length===0?5:phase?0:state.prefs.rest
-  state.queue.push({...m,index,phase,set,side,label,rest})
+  const rest=phase?0:restTime(m,again,!state.queue.length)
+  state.queue.push({...m,index,phase,set,side,label,rest,again})
  }
 }
 })
 }
 export function intervalLabel(m,side,phase,set){
- return [side,m.phases[phase]?.name,m.sets>1?'Satz '+set+'/'+m.sets:''].filter(Boolean).join(' · ')
+ return [side,m.round,m.phases[phase]?.name,m.sets>1?'Satz '+set+'/'+m.sets:''].filter(Boolean).join(' · ')
 }
 export const fmt=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')
 function card(i){
@@ -108,7 +112,18 @@ export function reset(autoplay=false){
 export function jump(j){go(state.queue.findIndex(q=>q.index===j));$('.player').scrollIntoView({block:'nearest'})}
 export function go(n){state.angle=null;state.pos=Math.max(n,0);state.elapsed=0;state.preview=0;state.demo=state.run||!state.started;last=performance.now();render();if(!state.queue[state.pos])forgetSession();else checkpoint();if(state.run)cue()}
 function cue(){let q=state.queue[state.pos];if(!q)return
-say(state.elapsed<q.rest*1000?[q.name,q.label,q.caution||''].join('. '):[q.rest?'Los':q.name,q.rest?'':q.label,...Array.from(main.querySelectorAll('li'),li=>li.textContent)].join('. '))}
+restart()
+if(state.elapsed<q.rest*1000){
+ const previous=state.queue[state.pos-1]
+ say([previous&&!previous.p&&!state.elapsed?'Und lösen.':'',...introduction(q,q.again,q.side,previous?.i===q.i)])
+}else say(q.rest?'':[q.phase?'':q.name+'.',q.label&&q.label+'.'])}
+// Speaks the form cues and encouragement of the running interval.
+function coach(q){
+ const t=state.elapsed/1000-q.rest
+ if(t<0||!state.prefs.voice||!window.speechSynthesis)return
+ const line=dueLine(q,t)
+ if(line)speak([line.at||!q.rest?'':'Los.',line.text])
+}
 let lock;async function awake(){if(!state.run||!navigator.wakeLock||lock)return;try{lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null;if(!state.run)lock.release()}catch{}}
 
 export function pause(){if(state.run)checkpoint();state.run=false;lock?.release();say('')}
@@ -140,7 +155,7 @@ export function render(){
  const action=state.run?'Pause':state.started?'Fortsetzen':state.single!==null?'Übung starten':'Training starten'
  const position=`<button class="position" onclick="sequence()" aria-label="Trainingsablauf anzeigen"><span></span>${icon('down')}</button>`
  const title=`<h2>${htmlText(q.name)}</h2>`
- const instruction=`<button class="instruction" onclick="instructions()" title="Anleitung anzeigen"><span class="cue"></span>${icon('info')}</button>`
+ const instruction=`<button class="instruction${q.voice?' spoken':''}" onclick="instructions()" title="Anleitung anzeigen"><span class="cue"></span>${icon('info')}</button>`
  const guide='<div id="guide"><i></i><span></span></div>'
  const timer=`<div class="timer">
    <div class="time"></div><div class="small" id="status"></div>
@@ -214,11 +229,11 @@ export function updateText(el,text){if(el.textContent!==text)el.textContent=text
 export function paint(){
 let q=state.queue[state.pos],t=state.elapsed/1000-q.rest,prep=state.started&&t<0,d=prep?-t:q.sec-Math.max(0,t),rep=q.p?Math.floor(Math.max(t,0)/q.p)+1:0
 updateText($('.time'),fmt(Math.ceil(d)))
-updateText($('#status'),[state.started&&!state.run?'Pausiert':'',q.label.replace(/^(Links|Rechts)( · )?/,''),rep?(prep||!state.started?q.n+' Wdh.':rep+' / '+q.n+' Wdh.'):''].filter(Boolean).join(' · '))
+updateText($('#status'),[state.started&&!state.run?'Pausiert':'',q.voice?q.label:q.label.replace(/^(Links|Rechts)( · )?/,''),rep?(prep||!state.started?q.n+' Wdh.':rep+' / '+q.n+' Wdh.'):''].filter(Boolean).join(' · '))
 $('.bar div').style.transform='scaleX('+Math.max(0,Math.min(1,1-d/(prep?q.rest:q.sec)))+')'
 let cycle=(state.run&&t>=0?t:state.preview)/(q.p||5)
 guide(q,t,prep,d,cycle)
-let instruction=coaching(q,cycle)
+let instruction=state.run&&!prep&&q.voice?lineAt(q,t).text:coaching(q,cycle)
 if(state.run&&!prep&&state.prefs.breathe!==false&&q.breathing==='synced'&&!$('#guide').classList.contains('upcoming'))instruction=instruction.replace(/(Ein|Aus)atmen · /,'')
 updateText($('.cue'),instruction)
 if(!document.hidden&&q.motion&&!state.prefs.writtenSteps)display(q,cycle)
@@ -254,7 +269,7 @@ function advance(){
   countdown(q,before,state.elapsed)
   if(state.elapsed>=(q.rest+q.sec)*1000){recordInterval(q);go(state.pos+1);return}
   if(Math.floor(before/1000)!==Math.floor(state.elapsed/1000))checkpoint()
-  if(before<q.rest*1000&&state.elapsed>=q.rest*1000)cue()
+  coach(q)
   if(state.elapsed>=q.rest*1000)state.preview=state.elapsed/1000-q.rest
  }
  paint()
@@ -277,6 +292,7 @@ export function settings(){
  panel('Einstellungen',`
   <label><input type="checkbox" id="writtenSteps" ${state.prefs.writtenSteps?'checked':''} onchange="setSteps(this.checked)"> Im Training Anleitung statt 3D-Figur zeigen</label>
   <label><input type="checkbox" ${state.prefs.shortcuts!==false?'checked':''} onchange="prefs.shortcuts=this.checked;save();bindKeys()"> Tastenkürzel</label>
+  <label><input type="checkbox" ${state.prefs.explain!==false?'checked':''} onchange="prefs.explain=this.checked;save();refreshPlans()"> Übungen vor dem Start erklären</label>
   <label><input type="checkbox" ${state.prefs.countdown!==false?'checked':''} onchange="prefs.countdown=this.checked;save()"> Countdown-Töne</label>
   <label><input type="checkbox" ${state.prefs.cameraMotion!==false?'checked':''} onchange="prefs.cameraMotion=this.checked;save()"> Automatische Kamerafahrten</label>
   <label><input type="checkbox" ${state.prefs.breathe!==false?'checked':''} onchange="prefs.breathe=this.checked;save()"> Atemhilfe</label>

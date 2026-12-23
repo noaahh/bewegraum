@@ -1,0 +1,39 @@
+{
+  "id": 1004,
+  "name": "Lat-Dehnung am Tisch",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "motion": "lat-desk",
+  "targets": [
+    "Oberer Rücken",
+    "Schultern"
+  ],
+  "equipment": [
+    "Tisch"
+  ],
+  "breathing": "steady",
+  "libraryOnly": true,
+  "steps": [
+    "Leg beide Ellbogen schulterbreit auf die Tischkante, Hände Richtung Nacken.",
+    "Geh mit den Füßen zurück, bis dein Rücken lang und fast waagrecht ist. Knie leicht gebeugt.",
+    "Lass Brust und Kopf zwischen den Armen sinken, ohne ins Hohlkreuz zu fallen."
+  ],
+  "cue": "Brust zwischen den Armen sinken lassen",
+  "voice": {
+    "setup": [
+      "Leg beide Ellbogen schulterbreit auf die Tischkante, Hände Richtung Nacken.",
+      "Geh mit den Füßen zurück, bis der Rücken fast waagrecht ist.",
+      "Und jetzt die Brust zwischen den Armen sinken lassen."
+    ],
+    "again": "Ellbogen auf die Kante, Brust sinken lassen.",
+    "hold": [
+      "Knie leicht gebeugt, kein Hohlkreuz.",
+      "Es zieht unter den Achseln. Drückt die Schulter, komm höher."
+    ],
+    "push": [
+      "Einatmen. Im Ausatmen sinkt die Brust tiefer.",
+      "Schieb den Po noch weiter nach hinten.",
+      "Noch tiefer. Und hängen lassen."
+    ]
+  }
+}

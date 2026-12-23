@@ -21,7 +21,7 @@ export function forgetSession(){
 export function checkpoint(){
  if(!state.started||!state.queue[state.pos])return
  const saved={single:state.single,block:state.block,routine:state.routine,ids:state.ids,pos:state.pos,elapsed:state.elapsed,sessionAt:state.session?.at,
-  plan:state.queue.map(({i,index,phase,set,side,label,rest,n,sec,sets})=>({i,index,phase,set,side,label,rest,n,sec,sets}))}
+  plan:state.queue.map(({i,index,phase,set,side,round,again,label,rest,n,sec,sets})=>({i,index,phase,set,side,round,again,label,rest,n,sec,sets}))}
  try{localStorage.setItem(profileKey('laufraum.resume'),JSON.stringify(saved))}catch{}
 }
 export function restoreSession(){

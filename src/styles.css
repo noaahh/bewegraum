@@ -607,6 +607,8 @@ body.sessionMenu .switch svg {transform:rotate(180deg)}
 .progress i.current {background:var(--sea)}
 .training h2 {font-size:clamp(32px,3vw,44px);text-wrap:balance}
 .training .instruction {display:flex;margin:4px auto 0;color:#525252;font-size:20px}
+/* Room for two lines, so changing cues never move the figure or the timer. */
+.training .instruction.spoken {min-height:2.6em}
 .training .timer {width:100%;margin-top:26px}
 .training .time {font-size:clamp(72px,10vh,100px);font-weight:390;line-height:1}
 .player #status {min-height:1.5em;margin:5px 0}

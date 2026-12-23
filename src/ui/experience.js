@@ -5,6 +5,7 @@ import {bindScene, display, mediaElement, stopPreview, thumbnail, viewMenu} from
 import {customMove, pairFor, sessionText} from './extras.js'
 import {availablePlan, editor, htmlText, routines} from './routines.js'
 import {muscleMap} from './muscles.js'
+import {restTime} from './voice.js'
 import {checkpoint, feedback, forgetSession, restoreSession} from './session.js'
 import {enterTV} from './tv.js'
 import {bindKeys, restoreChoice} from './keys.js'
@@ -17,10 +18,11 @@ export function planMove(plan,index){
 }
 function planTime(plan){
  if(!plan.ids.length)return 0
- return plan.ids.reduce((total,_,i)=>{
+ return plan.ids.reduce((total,id,i)=>{
   const m=planMove(plan,i)
-  return total+m.sets*(m.side?2:1)*(state.prefs.rest+m.sec*(m.phases.length||1))
- },5-state.prefs.rest)
+  const start=restTime(m,plan.ids.indexOf(id)<i,!i)
+  return total+start-state.prefs.rest+m.sets*(m.side?2:1)*(state.prefs.rest+m.sec*(m.phases.length||1))
+ },0)
 }
 function minutes(seconds){return Math.ceil(seconds/60)+' Min.'}
 export function duration(plan){return minutes(planTime(plan))}
@@ -448,8 +450,8 @@ export function replaceActive(){
  const m=customMove(id)
  // Supported pairs have identical side and phase patterns. Keep earlier sets intact.
  for(let j=state.pos;j<state.queue.length&&state.queue[j].index===q.index;j++){
-  const {side,sets,phase,set}=state.queue[j]
-  const label=intervalLabel({...m,sets},side,phase,set)
+  const {side,sets,phase,set,round}=state.queue[j]
+  const label=intervalLabel({...m,sets,round},side,phase,set)
   Object.assign(state.queue[j],m,{side,sets,label})
  }
  if(state.routine){

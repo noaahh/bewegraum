@@ -73,7 +73,7 @@ function imageURI(dir, filename, field) {
 
 function validateMove(m, file, {groups, regions}, motions) {
   fields(m, file, ['id', 'name', 'group', 'seconds', 'reps', 'secondsPerRep', 'sets', 'perSide',
-    'motion', 'image', 'steps', 'equipment', 'targets', 'cue', 'phases', 'caution', 'breathing',
+    'motion', 'image', 'steps', 'equipment', 'targets', 'cue', 'voice', 'phases', 'caution', 'breathing',
     'alternativeTo', 'libraryOnly'])
   integer(m.id, file + '.id', 0, 999999999)
   text(m.name, file + '.name')
@@ -104,6 +104,11 @@ function validateMove(m, file, {groups, regions}, motions) {
   }
   if ('breathing' in m) check(['synced', 'steady'].includes(m.breathing), file + '.breathing', 'expected synced or steady')
   validateCue(m.cue, file + '.cue')
+  if ('voice' in m) {
+    fields(m.voice, file + '.voice', ['setup', 'again', 'hold', 'push'])
+    for (const key of ['setup', 'hold', 'push']) strings(m.voice[key], file + '.voice.' + key, true)
+    text(m.voice.again, file + '.voice.again')
+  }
   if ('phases' in m) {
     list(m.phases, file + '.phases', true)
     m.phases.forEach((phase, i) => {

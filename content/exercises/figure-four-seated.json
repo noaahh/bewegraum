@@ -1,0 +1,39 @@
+{
+  "id": 1001,
+  "name": "Figure Four im Sitzen",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "perSide": true,
+  "motion": "figure-four-seated",
+  "targets": [
+    "Gesäß"
+  ],
+  "equipment": [
+    "Stuhl"
+  ],
+  "breathing": "steady",
+  "libraryOnly": true,
+  "steps": [
+    "Setz dich aufrecht vorn auf den Stuhl. Leg den Knöchel der angezeigten Seite knapp über das andere Knie.",
+    "Zieh die Zehen an und lehn dich mit langem Rücken nach vorn, bis es im Po zieht.",
+    "Bei Druck im Knie: Oberkörper aufrichten oder das Knie im Liegen zur Brust ziehen."
+  ],
+  "cue": "Rücken lang, Brust nach vorn",
+  "voice": {
+    "setup": [
+      "Vorn auf die Stuhlkante, rechter Fuß flach am Boden.",
+      "Leg den linken Knöchel knapp über das rechte Knie.",
+      "Rücken lang, und mit der Brust nach vorn lehnen."
+    ],
+    "again": "Linker Knöchel aufs Knie, Brust nach vorn.",
+    "hold": [
+      "Zehen anziehen, der Rücken bleibt lang.",
+      "Es zieht links im Po. Drückt das Knie, richte dich auf."
+    ],
+    "push": [
+      "Einatmen, lang werden. Ausatmen, weiter nach vorn.",
+      "Lass das linke Knie locker sinken.",
+      "Noch tiefer. Und noch ein bisschen."
+    ]
+  }
+}

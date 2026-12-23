@@ -10,10 +10,13 @@ export function joint(a,b,pole,l,r){
  const x=(d*d+l*l-r*r)/(2*d)
  return add(add(a,axis,x),add(pole,axis,-pole.dot(axis)).normalize(),sqrt(Math.max(0,l*l-x*x)))
 }
+const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
 export function pose(i,time,phase=0){
  const t=time%1,u=.5-.5*cos(2*PI*t),v=u*2-1
  let root=V(0,94.35,0),up=Y,left=X,hips=X,tilt=0,headTilt=0,arch=0
  const raise=.62*u,drop=t<.75?t/.75:(1-t)*4
+ // Held stretches move in once, then sink a little further with every breath.
+ const enter=ease(time/.8),deep=1-Math.exp(-time/3),lift=ease((time-.45)/.55)
  const bridge=i===17?Math.min(1,u*2):.66
  switch(i){
  case 0:root=V(5*v,35,-20);tilt=.47;headTilt=-.32;break
@@ -37,6 +40,18 @@ export function pose(i,time,phase=0){
  left=V(0,i===22?-1:1,i===22?-.37:0).normalize();hips=left;break
  case 20:root=V(10+v,93,-3);break
  case 24:root=V(0,92,0);break
+ case 28:root=V(0,51,-14);tilt=.08+enter*(.44+.16*deep+.04*u);headTilt=-.6*tilt;break
+ case 29:root=V(0,51,-14);tilt=.04+enter*(.36+.16*deep+.04*u);headTilt=-.5*tilt;break
+ case 30:{
+ // The pelvis travels on an arc around the planted knee.
+ const z=7+enter*(13+5*deep+1.2*u)
+ root=V(0,7+sqrt(43.7*43.7-z*z),z);tilt=.03-lift*(.2+.07*deep+.03*u);headTilt=-.4*lift;break}
+ case 31:root=V(0,94,0);tilt=-.02-.05*enter;headTilt=-.05;break
+ case 32:{
+ // The elbows stay on the table, so the shoulders set the hip position.
+ tilt=1.36+enter*(.4+.1*deep+.02*u);headTilt=.68*enter
+ const y=91.5-enter,shoulder=y+55*cos(tilt)
+ root=V(0,y,60-sqrt(884-(78.5-shoulder)**2)-55*sin(tilt));break}
  }
  if(tilt)up=V(0,cos(tilt),sin(tilt))
  if(i===8)left=X.clone().applyAxisAngle(up,.1+1.36*u)
@@ -114,6 +129,26 @@ export function pose(i,time,phase=0){
  if(i===24){a.z=17;e=add(s,V(d*30*cos(b),30*sin(b),-5));w=add(e,V(d*4,26,0))}
  else w=add(s,V(d*56*sin(b),0,56*cos(b)))
  hand=true;break}
+ }
+ switch(i){
+ case 28:a=V(54*d,7,46.5);pole=Y;toe=V(.35*d,.85,.45);w=V(16*d,78,s.z+sqrt(54*54-(s.y-78)**2));hand=true;break
+ case 29:
+ a=L?V(-15,63,21):V(-12,7,29)
+ k=joint(h,a,L?V(1,.42-.14*enter,.45):Z,43.7,43.7)
+ toe=L?V(-.1,.3,1):Z
+ w=L?add(k,V(-1,7,-4)):V(-19,70,23);active=L;break
+ case 30:{
+ const reach=.35+lift*(PI+.05+.12*deep+.03*u)
+ if(L){k=V(10,7,0);a=V(10,6,-43);toe=V(0,0,-1)}
+ else{a=V(-10,7,58);pole=V(0,1,.5)}
+ w=add(s,V(d*(.16-.1*lift),-cos(reach),sin(reach)).normalize(),56)
+ active=L;hand=true;break}
+ case 31:
+ w=V(d*(48+9*enter),s.y+5+4*enter,s.z-9-enter*(24+5*deep+1.2*u))
+ elbow=V(d*.35,-1,-.25);hand=true;break
+ case 32:
+ a=V(11*d,7,-13);e=V(15*d,78.5,60)
+ w=add(e,V(-.18*d,1,-.12-.5*enter).normalize(),27);hand=true;break
  }
  k??=joint(h,a,pole,43.7,43.7)
  e??=joint(s,w,elbow,30,27)

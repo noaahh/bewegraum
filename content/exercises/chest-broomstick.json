@@ -1,0 +1,39 @@
+{
+  "id": 1003,
+  "name": "Brustdehnung mit Besenstiel",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "motion": "chest-broomstick",
+  "targets": [
+    "Brust",
+    "Schultern"
+  ],
+  "equipment": [
+    "Besenstiel"
+  ],
+  "breathing": "steady",
+  "libraryOnly": true,
+  "steps": [
+    "Leg den Besenstiel hinten auf die Schultern und greif ihn weit außen.",
+    "Schieb die Brust raus und drück den Stiel mit langen Armen nach hinten weg.",
+    "Weiter Griff ist leichter, enger Griff ist schwerer. Ein Gürtel geht auch."
+  ],
+  "cue": "Brust raus, Stiel nach hinten",
+  "voice": {
+    "setup": [
+      "Leg den Besenstiel hinten auf die Schultern und greif ihn weit außen.",
+      "Weit ist leichter, eng ist schwerer.",
+      "Brust raus, und den Stiel mit langen Armen nach hinten wegdrücken."
+    ],
+    "again": "Stiel auf die Schultern, nach hinten drücken.",
+    "hold": [
+      "Kein Hohlkreuz, Rippen unten lassen.",
+      "Es zieht vorn über die Brust. Sticht es, greif weiter außen."
+    ],
+    "push": [
+      "Einatmen, Brust weit. Ausatmen, den Stiel weiter weg.",
+      "Die Schultern bleiben tief.",
+      "Weiter zurück. Und noch ein bisschen."
+    ]
+  }
+}

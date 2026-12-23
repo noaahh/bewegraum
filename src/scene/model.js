@@ -2,9 +2,12 @@ import * as THREE from 'three'
 import {moves} from '../data.js'
 import {PI, V, X, Y, Z, add, cos, mix, pose, sin, sub} from './rig.js'
 
+// Table centre in front of the athlete, by rig.
+const desk={28:64,32:75}
+
 // Reusable articulated meshes. Each local Y axis follows a bone.
 export function studio(){
-let renderer,scene,actor,cam,sphere,box,thigh,shin,top,arm,sleeve,fore,shade,wall,plane
+let renderer,scene,actor,cam,sphere,box,rod,thigh,shin,top,arm,sleeve,fore,shade,wall,plane
 const cache={},parts=[],bounds=new Map(),basis=new THREE.Matrix4()
 const eye=new THREE.Vector3(),right=new THREE.Vector3(),vertical=new THREE.Vector3(),target=new THREE.Vector3()
 const skin=0xf1a478,hair=0x202630,pants=0x24394a,shirt=0x398985,accent=0xffb468
@@ -25,6 +28,7 @@ function ensure(){
  top=profile([[-.13,0],[-.07,17],[0,18],[.26,15.3],[.45,15],[.7,19],[.87,21],[.99,21],[1.07,17],[1.12,8],[1.12,0]])
  arm=profile([[-.16,0],[0,5.3],[.28,5.5],[.7,4.3],[1,3.9],[1.12,0]])
  sleeve=profile([[-.32,0],[-.28,4],[-.15,6.6],[0,7],[.6,6.8],[1,6.4],[1,0]])
+ rod=new THREE.CylinderGeometry(1.7,1.7,1,16).translate(0,.5,0)
  fore=profile([[-.14,0],[0,3.9],[.23,4.6],[.87,2.8],[1,2.7],[1.09,0]])
  const canvas=document.createElement('canvas');canvas.width=canvas.height=128
  let ctx=canvas.getContext('2d'),grad=ctx.createRadialGradient(64,64,0,64,64,64)
@@ -55,14 +59,26 @@ function draw(i,P,mirror){
  mesh(box,0x9cbfc0,V(0,1,z),130,2,2)
  }
  if(i===16)mesh(box,0x80acaa,V(10,7.5,-10),57,15,55)
- if(i===15||i===12){
- let x=i===15?0:42,z=i===15?0:36
+ if([12,15,28,29].includes(i)){
+ let x=i===12?42:0,z=i===12?36:i===15?0:-20
  mesh(box,0x80acaa,V(x,38,z),44,5,40)
  for(let d of [-1,1])for(let b of [-1,1])mesh(box,0x547274,V(x+18*d,18,z+b*16),3,36,3)
  if(i===12)mesh(box,0x80acaa,V(x,55,z-18),44,32,4)
  }
  if(i===18)mesh(box,0x4f8c8b,V(0,.5,limbs[0].a.z),42,1,25)
  if(i===27)tube(limbs[0].w,limbs[1].w,0xec7b36,2)
+ if(i===28||i===32){
+ const z=desk[i]
+ mesh(box,0x80acaa,V(0,72.5,z),116,3,40)
+ for(let d of [-1,1]){
+ mesh(box,0x547274,V(52*d,36,z+8),4,70,5)
+ mesh(box,0x547274,V(52*d,1.5,z+6),5,3,28)
+ }
+ }
+ if(i===31){
+ const [a,b]=limbs.map(l=>add(l.w,sub(l.w,l.e).normalize(),4.3)),reach=sub(a,b).normalize()
+ bone(rod,0xc98a4b,add(b,reach,-26),add(a,reach,26))
+ }
 
  align(ball(root,pants,18,12,11),hips,hips.equals(left)?up:up.clone().projectOnPlane(hips).normalize(),hips.clone().cross(up).normalize())
  if(i===10){
@@ -108,12 +124,13 @@ function render(id,t,phase,flip,az,el,width,height){
  let key=i+','+phase,pts=bounds.get(key)
  if(!pts){
   const list=[]
-  for(let time of [0,.125,.25,.375,.5,.75]){
+  for(let time of [0,.125,.25,.375,.5,.75,6]){
    let p=pose(i,time,phase)
    for(let point of [p.head,p.root,p.chest,...p.limbs.flatMap(l=>[l.s,l.k,l.a,l.e,l.w,add(l.a,l.toe,17)])]){
     list.push(point.x,point.y,point.z)
    }
   }
+  if(desk[i])for(const x of [-58,58])list.push(x,74,desk[i]+10)
   pts=new Float64Array(list)
   bounds.set(key,pts)
  }

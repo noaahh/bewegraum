@@ -13,6 +13,8 @@ for (const {name, motion, phases} of moveList) {
   const i = motion.rig
   for (let phase = 0; phase < (phases.length || 1); phase++) {
     for (let n = 0; n <= 40; n++) frames.push({i, name, phase, n, ...pose(i, n / 40, phase)})
+    // Held stretches keep sinking after the first cycle.
+    if (i >= 28) for (let n = 41; n <= 90; n++) frames.push({i, name, phase, n, ...pose(i, 1 + (n - 40) / 8, phase)})
   }
 }
 console.log(JSON.stringify(frames, (k, v) => v?.isVector3 ? v.toArray() : v))

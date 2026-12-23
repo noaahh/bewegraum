@@ -12,18 +12,20 @@ test('session selection on phone and desktop',async({page})=>{
  await page.setViewportSize({width:1366,height:940})
  await expect(page).toHaveScreenshot('today.png')
 })
-test('28 exercises in three views, with no clipped joints',async({page})=>{
- await page.setViewportSize({width:1440,height:1120})
+test('every movement in three views, with no clipped joints',async({page})=>{
+ await page.setViewportSize({width:1440,height:1440})
  await page.evaluate(()=>{
  if(!engine)throw Error('Missing renderer')
- const sheet=document.createElement('canvas');sheet.width=1440;sheet.height=1120
- let ctx=sheet.getContext('2d');ctx.fillStyle='#f6f9f8';ctx.fillRect(0,0,1440,1120)
- for(let i=0;i<28;i++)for(let n=0;n<3;n++){
- let a=engine(i,n===0?0:.5,i===11?1:0,false,...[camera(i,false),[Math.PI/2,0],[0,Math.PI/2]][n],156,156)
- let p=pose(i,n===0?0:.5,i===11?1:0);for(let joint of [p.head,p.root,...p.limbs.flatMap(l=>[l.e,l.k,l.a,l.w,l.s])]){let point=joint.clone().project(engine.camera);if(!(Math.max(Math.abs(point.x),Math.abs(point.y))<1))throw Error(moves[i].name)}
- let x=i%4*360+n*120,y=Math.floor(i/4)*160
+ const sheet=document.createElement('canvas');sheet.width=1440;sheet.height=1440
+ let ctx=sheet.getContext('2d');ctx.fillStyle='#f6f9f8';ctx.fillRect(0,0,1440,1440)
+ const list=Object.values(moves).filter(m=>m.motion).sort((a,b)=>a.motion.rig-b.motion.rig).map(m=>m.i)
+ list.forEach((i,cell)=>{for(let n=0;n<3;n++){
+ const held=cell>27?5.5:.5
+ let a=engine(i,n===0?0:held,i===11?1:0,false,...[camera(i,false),[Math.PI/2,0],[0,Math.PI/2]][n],156,156)
+ let p=pose(cell,n===0?0:held,i===11?1:0);for(let joint of [p.head,p.root,...p.limbs.flatMap(l=>[l.e,l.k,l.a,l.w,l.s])]){let point=joint.clone().project(engine.camera);if(!(Math.max(Math.abs(point.x),Math.abs(point.y))<1))throw Error(moves[i].name)}
+ let x=cell%4*360+n*120,y=Math.floor(cell/4)*160
  ctx.drawImage(a,x,y,120,120);ctx.fillStyle='#123';if(!n)ctx.fillText(moves[i].name,x+8,y+137)
- }
+ }})
  document.body.replaceChildren(sheet)
  })
  await expect(page.locator('canvas')).toHaveScreenshot('poses.png')
@@ -56,7 +58,7 @@ test('minimal player and secondary information',async({page})=>{
  await page.click('#routineNav')
  await page.getByRole('button',{name:'Ganzes Programm ansehen'}).click()
  await page.getByRole('button',{name:'Session starten',exact:true}).click()
- await page.evaluate(()=>{elapsed=5000;toggle();demo=false;preview=0;paint()})
+ await page.evaluate(()=>{elapsed=queue[0].rest*1000;toggle();demo=false;preview=0;paint()})
  await expect(page).toHaveScreenshot('player.png')
  await page.click('.instruction')
  await expect(page.locator('dialog li')).toHaveCount(3)
