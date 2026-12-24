@@ -102,7 +102,7 @@ test('phone selects, adjusts, starts, pauses and finishes TV session',async({pag
  await expect(page.locator('.controls .primary')).toHaveAttribute('title','Fortsetzen')
  await expect(remote.locator('[data-command="toggle"]')).toHaveText('Fortsetzen')
  await remote.locator('[data-command="toggle"]').click()
- await page.evaluate(()=>elapsed=25000)
+ await page.evaluate(()=>elapsed=(queue[0].rest+queue[0].sec)*1000)
  await expect(page.locator('h2')).toHaveText('Fußkreisen')
  await remote.locator('[data-command="toggle"]').click();await remote.locator('[data-command="finish"]').click()
  await expect(page.locator('h1')).toHaveText('Training gespeichert')

@@ -11,7 +11,7 @@ export const moveList = catalog.exercises.map(def => ({
  n:def.seconds ?? def.reps, p:def.secondsPerRep, sec:def.seconds ?? def.reps*def.secondsPerRep,
  side:def.perSide ?? false, sets:def.sets ?? 1, equipment:def.equipment ?? [],
  targets:(def.targets ?? []).map(region=>regions.indexOf(region)),
- phases:def.phases ?? [], cue:def.cue, breathing:def.breathing, caution:def.caution,
+ phases:def.phases ?? [], cue:def.cue, voice:def.voice, breathing:def.breathing, caution:def.caution,
  motion:motions[def.motion] ?? null, image:def.image,
  alternativeTo:def.alternativeTo, libraryOnly:def.libraryOnly
 }))

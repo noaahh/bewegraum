@@ -1,4 +1,5 @@
 import {moves} from '../data.js'
+import {pose} from './rig.js'
 
 export function figure(id,t,flip=false,phase=0){
 const i=moves[id].motion.rig
@@ -35,6 +36,19 @@ if(i===21){K=[178,262];F=[247,262];E=[94,290];W=[94,247];let b=u*1.32;k=[178+70*
 break}
 case 19:case 22:case 26:{let r=i===22;h=[186,r?301-4*u:332];s=[105,r?266:327];angle=-78;H=[59,s[1]-8];K=[256,339];F=[i===19?325:300,341];k=[256-14*u,h[1]-(r?-36:i===19?44*u:56*u)];f=i===19?[325-28*u,337-87*u]:F;e=[150,s[1]-35];w=h;E=r?[106,346]:[89,348];W=r?[55,346]:[49,345];break}
 case 20:k=[199,271];K=[231,248+7*u];F=[178,286+7*u];e=[157,171];w=h;break
+case 28:case 29:case 30:case 31:case 32:{
+// Seen from the athlete's right, or from the front with the stick.
+front=i===31
+const P=pose(i,t,phase),middle=[30,6,8,0,24][i-28],size=1.55
+const flat=p=>[front?200+p.x*size:200+(p.z-middle+p.x*(i===29?-.45:.12))*size,352-p.y*size]
+const [far,near]=i===29?[P.limbs[1],P.limbs[0]]:P.limbs
+;[h,s,H]=[P.root,P.chest,P.head].map(flat);[k,f,e,w]=[near.k,near.a,near.e,near.w].map(flat);[K,F,E,W]=[far.k,far.a,far.e,far.w].map(flat)
+angle=front?0:Math.atan2(P.gaze.z,P.gaze.y)*180/Math.PI
+if(i===28)foot=-62
+if(i===28||i===29)extra=path('M'+flat({x:0,y:38,z:-40})+' L'+flat({x:0,y:38,z:0})+' M'+flat({x:0,y:38,z:-36})+' V352 M'+flat({x:0,y:38,z:-4})+' V352',floor,7)
+if(i===28||i===32){const z=i===28?44:55;extra+=path('M'+flat({x:0,y:72,z})+' h62 M'+flat({x:0,y:72,z:z+28})+' V352',floor,7)}
+if(front)extra=line([w[0]-34,w[1]],[W[0]+34,W[1]],'#c98a4b',6)
+break}
 case 24:case 27:front=true;h=[200,203];s=[200,126];k=[222,272];K=[178,272];f=[222,341];F=[178,341];e=i===24?[263-14*u,132-43*u]:[236+38*u,135];w=i===24?[270-27*u,83-43*u]:[246+69*u,132];E=[400-e[0],e[1]];W=[400-w[0],w[1]];extra=i===24?path('M62 352 V22 H338 V352',floor,4):line(w,W,'#ea8b42',6);break
 }
 let [x,y]=s,[X,Y]=h,rad=angle*Math.PI/180
@@ -44,7 +58,7 @@ if([17,18,19,21,22,23,25,26].includes(i))zoom='translate(0 -59)'
 if(i===9){extra='<rect x="60" y="87" width="280" height="285" rx="15" fill="#dfebe8"/>';H=[200,145];foot=65}
 if([6,7,10,23].includes(i))foot=0
 function leg(k,f,d){let c=d?light:ink
-return line(h,k,c,35)+line(k,f,c,24)+line(k,[(k[0]+f[0])/2,(k[1]+f[1])/2],c,28)+`<g transform="translate(${f}) rotate(${d&&i===14?45:d&&[6,7,12].includes(i)||i===10||i===23&&d?170:i===23&&!d?170-170*u:foot})"><path d="M-10 -6 L7 -6 Q12 3 25 5 Q32 8 29 14 H-11Z" fill="#fcfffe" stroke="${c}" stroke-width="2.5"/><path d="M-10 11H28 M1 0L10 5L16 3" stroke="${teal}" stroke-width="3" fill="none"/></g>`}
+return line(h,k,c,35)+line(k,f,c,24)+line(k,[(k[0]+f[0])/2,(k[1]+f[1])/2],c,28)+`<g transform="translate(${f}) rotate(${d&&i===14?45:d&&[6,7,12,30].includes(i)||i===10||i===23&&d?170:i===23&&!d?170-170*u:foot})"><path d="M-10 -6 L7 -6 Q12 3 25 5 Q32 8 29 14 H-11Z" fill="#fcfffe" stroke="${c}" stroke-width="2.5"/><path d="M-10 11H28 M1 0L10 5L16 3" stroke="${teal}" stroke-width="3" fill="none"/></g>`}
 function arm(e,w,d){let p=[x+(front?(d?-22:22):d?-7:0),y],c=d?far:skin
 return line(p,e,c,18)+line(e,w,c,15)+line(w,[w[0]+(w[0]-e[0])*.16,w[1]+(w[1]-e[1])*.16],c,13)+line(p,[p[0]*.45+e[0]*.55,p[1]*.45+e[1]*.55],d?'#286868':'#42958f',26)}
 let torso=path('M'+h+' Q'+[(x+X)/2,(y+Y)/2+curve]+' '+s,teal,front?51:42)

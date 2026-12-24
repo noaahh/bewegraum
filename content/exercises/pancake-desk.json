@@ -1,0 +1,41 @@
+{
+  "id": 1000,
+  "name": "Pancake am Tisch",
+  "group": "Mobilität & Dehnung",
+  "seconds": 30,
+  "motion": "pancake-desk",
+  "targets": [
+    "Innenschenkel",
+    "Oberschenkel hinten",
+    "Unterer Rücken"
+  ],
+  "equipment": [
+    "Stuhl",
+    "Tisch"
+  ],
+  "breathing": "steady",
+  "libraryOnly": true,
+  "steps": [
+    "Setz dich vorn auf die Stuhlkante. Beine weit auseinander, Fersen am Boden, Zehen hoch.",
+    "Mach den Rücken lang und kippe aus der Hüfte nach vorn. Die Hände gleiten über den Tisch.",
+    "Die Brust geht nach vorn, nicht der Kopf. Je tiefer du sitzt, desto schwerer wird es."
+  ],
+  "cue": "Brust zum Tisch, Rücken lang",
+  "voice": {
+    "setup": [
+      "Setz dich vorn auf die Stuhlkante, Gesicht zum Tisch.",
+      "Beine weit auseinander, Fersen am Boden.",
+      "Rücken lang, Brust raus, und aus der Hüfte nach vorn kippen."
+    ],
+    "again": "Beine weit, Rücken lang, nach vorn kippen.",
+    "hold": [
+      "Die Brust geht zum Tisch, nicht der Kopf.",
+      "Es zieht innen an den Oberschenkeln. Acht von zehn reicht."
+    ],
+    "push": [
+      "Tief einatmen. Im Ausatmen ein Stück weiter nach vorn.",
+      "Sehr schön, noch ein bisschen weiter.",
+      "Noch ein Stück. Und noch ein Stück."
+    ]
+  }
+}

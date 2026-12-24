@@ -8,9 +8,9 @@ Guided mobility and stretching sessions in a single HTML file. Pick a routine, l
 
 ## Features
 
-- 28 stretches and bodyweight exercises for hips, calves, knees and posture, each with a 3D demonstration, written steps and target regions
+- 33 stretches and bodyweight exercises for hips, calves, knees, chest and posture, each with a 3D demonstration, written steps and target regions
 - Prepared routines, plus your own with custom amounts, order and alternatives
-- Timer with sets, sides, rest, spoken cues and pause or resume after a reload
+- Timer with sets, sides, rounds and rest, a voice that explains first and encourages last, and resume after a reload
 - Local profiles and session history, no account or server
 - Full keyboard control and an optional TV mode with a phone remote
 
@@ -24,7 +24,7 @@ New exercises and routines are welcome. The easiest way is to ask your coding ag
 
 To do it by hand:
 
-- Exercise: run `bun run exercise my-exercise` and fill in the JSON. It can reuse one of the 28 existing 3D movements, show a photo or just list steps.
+- Exercise: run `bun run exercise my-exercise` and fill in the JSON. It can reuse one of the 33 existing 3D movements, show a photo or just list steps.
 - Routine: add it to `routines` in `content/catalog.json`.
 - New 3D movement: needs a pose in `src/scene/rig.js`, see [movements](docs/exercises.md#movements).
 
