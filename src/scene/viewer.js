@@ -2,7 +2,7 @@ import {state} from '../state.js'
 import {moves} from '../data.js'
 import {poseSymbol} from './pictograms.js'
 import {figure} from './figure.js'
-import {PI} from './rig.js'
+import {PI, holds} from './rig.js'
 import {studio} from './model.js'
 import {htmlText} from '../ui/routines.js'
 import {learnExercise, renderLearning, repaint, visualMove} from '../ui/experience.js'
@@ -23,10 +23,13 @@ export function viewMenu(){
  return `<details><summary aria-label="Ansicht und Tempo" title="Ansicht und Tempo">${icon('camera')}</summary>${viewer()}</details>`
 }
 export function display(q,t){
+ // Lessons show the way into a held stretch again and again.
+ if(state.screen==='learn'&&holds(q.motion.rig))t%=3
  let art=$('.art'),flip=q.side==='Rechts'
  if(!state.engine){art.innerHTML=figure(q.i,t,flip,q.phase);return}
  if(art!==artEl||!artW||!artH){artEl=art;artW=art.clientWidth;artH=art.clientHeight}
- let ratio=Math.min(2,devicePixelRatio),w=Math.round(artW*ratio),h=Math.round(artH*ratio)
+ // Flat shapes show every jagged edge, so ordinary screens get double resolution too.
+ const ratio=2,w=Math.round(artW*ratio),h=Math.round(artH*ratio)
  if(!w||!h)return
  let [az,el]=state.angle||autoView(q,flip)
  let key=q.i+','+t+','+q.phase+','+flip+','+az+','+el+','+w+','+h
@@ -108,7 +111,7 @@ function previewMove(tile,speed=1){
  let lastFrame=0
  drawTilePreview=now=>{
   lastFrame=now
-  const t=.42+speed*(now-start)/1000/(moves[i].p||5)
+  const run=speed*(now-start)/1000/(moves[i].p||5),t=holds(moves[i].motion.rig)?run%3:.42+run
   if(state.engine){
    let canvas
    try{canvas=state.engine(i,t,0,false,...camera(i,false),previewW,previewH)}

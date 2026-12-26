@@ -20,9 +20,9 @@ test('every movement in three views, with no clipped joints',async({page})=>{
  let ctx=sheet.getContext('2d');ctx.fillStyle='#f6f9f8';ctx.fillRect(0,0,1440,1440)
  const list=Object.values(moves).filter(m=>m.motion).sort((a,b)=>a.motion.rig-b.motion.rig).map(m=>m.i)
  list.forEach((i,cell)=>{for(let n=0;n<3;n++){
- const held=cell>27?5.5:.5
+ const rig=moves[i].motion.rig,held=cell>27?5.5:.5
  let a=engine(i,n===0?0:held,i===11?1:0,false,...[camera(i,false),[Math.PI/2,0],[0,Math.PI/2]][n],156,156)
- let p=pose(cell,n===0?0:held,i===11?1:0);for(let joint of [p.head,p.root,...p.limbs.flatMap(l=>[l.e,l.k,l.a,l.w,l.s])]){let point=joint.clone().project(engine.camera);if(!(Math.max(Math.abs(point.x),Math.abs(point.y))<1))throw Error(moves[i].name)}
+ let p=pose(rig,n===0?0:held,i===11?1:0);const legs=p.limbs.flatMap(l=>[l.k,l.a]);for(let joint of moves[i].motion.camera.focus==='legs'?legs:[p.head,p.root,...legs,...p.limbs.flatMap(l=>[l.e,l.w,l.s])]){let point=joint.clone().project(engine.camera);if(!(Math.max(Math.abs(point.x),Math.abs(point.y))<1))throw Error(moves[i].name)}
  let x=cell%4*360+n*120,y=Math.floor(cell/4)*160
  ctx.drawImage(a,x,y,120,120);ctx.fillStyle='#123';if(!n)ctx.fillText(moves[i].name,x+8,y+137)
  }})

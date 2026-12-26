@@ -1,5 +1,6 @@
 import {state} from '../state.js'
 import {activeMove, blocks, exerciseTips, moveList, moves, pairs, programMoves, regions} from '../data.js'
+import {holds} from '../scene/rig.js'
 import {bindLibrary, bindScene, display, mediaElement, stopPreview, thumbnail, viewMenu} from '../scene/viewer.js'
 import {coaching} from './cues.js'
 import {dueLine, introduction, lineAt, restart, restTime, speak} from './voice.js'
@@ -236,7 +237,8 @@ guide(q,t,prep,d,cycle)
 let instruction=state.run&&!prep&&q.voice?lineAt(q,t).text:coaching(q,cycle)
 if(state.run&&!prep&&state.prefs.breathe!==false&&q.breathing==='synced'&&!$('#guide').classList.contains('upcoming'))instruction=instruction.replace(/(Ein|Aus)atmen · /,'')
 updateText($('.cue'),instruction)
-if(!document.hidden&&q.motion&&!state.prefs.writtenSteps)display(q,cycle)
+// Held stretches move in during the pause and are in place when the clock starts.
+if(!document.hidden&&q.motion&&!state.prefs.writtenSteps)display(q,state.run&&holds(q.motion.rig)?state.elapsed/1000/(q.p||5):cycle)
 }
 // Sync demonstrations to the display. Background workouts still need a clock
 // when the browser suspends animation frames.

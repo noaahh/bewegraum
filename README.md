@@ -24,9 +24,9 @@ New exercises and routines are welcome. The easiest way is to ask your coding ag
 
 To do it by hand:
 
-- Exercise: run `bun run exercise my-exercise` and fill in the JSON. It can reuse one of the 33 existing 3D movements, show a photo or just list steps.
+- Exercise: run `bun run exercise my-exercise` and fill in the JSON. It can reuse one of the 33 existing 3D movements, bring its own, show a photo or just list steps.
 - Routine: add it to `routines` in `content/catalog.json`.
-- New 3D movement: needs a pose in `src/scene/rig.js`, see [movements](docs/exercises.md#movements).
+- New 3D movement: run `bun run exercise my-exercise --movement` and describe a few poses in the same JSON file, no code needed. See [movements](docs/exercises.md#movements).
 
 The [exercise reference](docs/exercises.md) lists every field. Run `bun run test` and open a pull request.
 
