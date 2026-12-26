@@ -21,7 +21,7 @@
   },
   "ankle-circles": {
     "rig": 4,
-    "camera": {"start": [55, 25], "detail": [15, 45]},
+    "camera": {"start": [55, 25], "detail": [15, 45], "focus": "legs"},
     "pictogram": {"head": [11, 10], "body": "M14 18 19 33", "front": "M14 18 10 30 6 34 M19 33 30 29 41 30 42 26", "back": "M19 33 29 22 37 23 38 19"}
   },
   "hamstring-stretch": {
@@ -31,7 +31,7 @@
   },
   "pigeon": {
     "rig": 6,
-    "camera": {"start": [51, 38], "detail": [12, 69]},
+    "camera": {"start": [28, 36], "detail": [12, 69]},
     "pictogram": {"head": [31, 10], "body": "M26 17 19 31", "front": "M26 17 33 25 36 36h4 M19 31 29 36H16", "back": "M19 31 5 36 M26 17 22 25 23 34"}
   },
   "hip-flexor": {
@@ -66,12 +66,12 @@
   },
   "calf-raise": {
     "rig": 13,
-    "camera": {"start": [54, 13], "detail": [95, 8]},
+    "camera": {"start": [74, 8], "detail": [95, 8]},
     "pictogram": {"head": [24, 6], "body": "M24 14V26", "front": "M24 14 30 19 39 17 M24 26V37l5 4", "back": "M24 26 18 36 22 40", "support": "M41 7V41"}
   },
   "single-calf-raise": {
     "rig": 14,
-    "camera": {"start": [60, 12], "detail": [95, 12]},
+    "camera": {"start": [74, 8], "detail": [95, 12]},
     "pictogram": {"head": [24, 6], "body": "M24 14V26", "front": "M24 14 30 19 39 17 M24 26V37l5 4", "back": "M24 26 15 32 9 25", "support": "M41 7V41"}
   },
   "seated-calf-raise": {
@@ -121,7 +121,7 @@
   },
   "wall-angel": {
     "rig": 24,
-    "camera": {"start": [25, 10], "detail": [0, 6]},
+    "camera": {"start": [48, 8], "detail": [0, 6]},
     "pictogram": {"head": [24, 7], "body": "M24 15V27", "front": "M24 15H12V5 M24 27 21 40h-4", "back": "M24 15H36V5 M24 27 27 40h4", "support": "M7 4V41 M41 4V41"}
   },
   "heel-walk": {
@@ -156,7 +156,7 @@
   },
   "chest-broomstick": {
     "rig": 31,
-    "camera": {"start": [40, 12], "detail": [92, 8]},
+    "camera": {"start": [66, 14], "detail": [92, 8]},
     "pictogram": {"head": [24, 7], "body": "M24 22.5 24 11", "front": "M26 11 32.5 12.5 36 9.5M24 22.5 26 32 26.5 41 26.5 41", "back": "M22 11 15.5 12.5 12 9.5M24 22.5 22 32 21.5 41 21.5 41", "support": "M8 9.5H40"}
   },
   "lat-desk": {

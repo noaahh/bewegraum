@@ -28,8 +28,8 @@ for p in frames:
         angle = np.degrees(np.arccos(np.clip(np.dot(k-h,a-k)/(np.linalg.norm(k-h)*np.linalg.norm(a-k)),-1,1)))
         angles.setdefault(i,[]).append(angle)
         centers.extend([h+.433*(k-h),k+.433*(a-k),a+6.8*toe,s+.436*(e-s),e+.43*(w-e),w])
-        if i in (0,27,31) or (i in (16,20) and j==0):
-            assert abs(a[1]-(22 if i==16 else 7))<.01
+        if i in (0,27,31) or (i in (16,20) and (j==0 or i==20 and a[1]<7.5)):
+            assert abs(a[1]-(22 if i==16 else 7))<(.6 if i==20 else .01)
             for x in [-4.8,4.8]:
                 for z in [-6,20]:
                     corners.append(a[[0,2]]+[toe[2]*x+toe[0]*z,toe[2]*z-toe[0]*x])

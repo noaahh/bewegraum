@@ -71,6 +71,66 @@ function imageURI(dir, filename, field) {
   return 'data:image/' + format + ';base64,' + bytes.toString('base64')
 }
 
+const triple = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite)
+const angles = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
+const starts = ['standing', 'chair', 'floor', 'kneeling', 'all-fours', 'back', 'side']
+const limbs = {hands: 'Hand', arms: 'Arm', feet: 'Foot', legs: 'Leg', toes: 'Toes', knees: 'Knee', elbows: 'Elbow'}
+const triples = ['hips', ...Object.entries(limbs).flatMap(([both, one]) => [both, 'left' + one, 'right' + one])]
+const turns = ['lean', 'sideways', 'roll', 'twist', 'nod']
+const located = ['wall', 'chair', 'table', 'step', 'cushion', 'towel']
+
+function validateCamera(camera, field) {
+  fields(camera, field, ['start', 'detail', 'focus'])
+  for (const key of ['start', 'detail']) {
+    if (key in camera) check(angles(camera[key]), field + '.' + key, 'expected [azimuth, elevation] in degrees')
+  }
+  if ('focus' in camera) check(camera.focus === 'legs', field + '.focus', 'expected legs')
+}
+
+function validatePictogram(p, field) {
+  const svgPath = value => typeof value === 'string' && /^[MmZzLlHhVvCcSsQqTtAa0-9., +\-]+$/.test(value)
+  fields(p, field, ['head', 'body', 'front', 'back', 'support'])
+  check(angles(p.head) && ['body', 'front', 'back'].every(k => svgPath(p[k])) && (p.support === undefined || svgPath(p.support)),
+    field, 'expected head [x, y] and SVG paths body, front, back and optional support')
+}
+
+// A movement described in the exercise file. src/scene/poses.js brings it to life.
+function validateMovement(motion, field) {
+  fields(motion, field, ['start', 'poses', 'hold', 'works', 'props', 'camera', 'pictogram'])
+  if ('start' in motion) check(starts.includes(motion.start), field + '.start', 'expected one of ' + starts.join(', '))
+  if ('hold' in motion) check(typeof motion.hold === 'boolean', field + '.hold', 'expected true or false')
+  list(motion.poses, field + '.poses', true)
+  let previous = -1
+  for (const [i, pose] of motion.poses.entries()) {
+    const at = field + '.poses[' + i + ']'
+    fields(pose, at, ['at', ...turns, ...triples])
+    check(Number.isFinite(pose.at) && pose.at <= 1 && (motion.hold || pose.at < 1) && (i ? pose.at > previous : pose.at === 0),
+      at + '.at', 'start at 0 and increase strictly up to ' + (motion.hold ? '1' : 'but excluding 1'))
+    previous = pose.at
+    for (const key of turns) if (key in pose) check(Number.isFinite(pose[key]), at + '.' + key, 'expected degrees')
+    for (const key of triples) if (key in pose) check(triple(pose[key]), at + '.' + key, 'expected three numbers')
+    for (const side of ['left', 'right']) for (const [a, b, both, other] of [['Hand', 'Arm', 'hands', 'arms'], ['Foot', 'Leg', 'feet', 'legs']]) {
+      check(!((side + a in pose || both in pose) && (side + b in pose || other in pose)), at, 'choose ' + both + ' or ' + other + ', not both')
+    }
+  }
+  if ('works' in motion) {
+    strings(motion.works, field + '.works')
+    const known = ['arms', 'legs', 'leftArm', 'rightArm', 'leftLeg', 'rightLeg']
+    for (const name of motion.works) check(known.includes(name), field + '.works', 'expected ' + known.join(', '))
+  }
+  if ('props' in motion) {
+    list(motion.props, field + '.props')
+    for (const [i, prop] of motion.props.entries()) {
+      const at = field + '.props[' + i + ']', placed = located.includes(prop?.type)
+      check(placed || ['stick', 'band'].includes(prop?.type), at + '.type', 'expected ' + [...located, 'stick', 'band'].join(', '))
+      fields(prop, at, placed ? ['type', 'at', ...prop.type === 'wall' ? ['side'] : prop.type === 'chair' ? ['back'] : []] : ['type'])
+      if (placed) check(triple(prop.at), at + '.at', 'expected [x, y, z]')
+    }
+  }
+  if ('camera' in motion) validateCamera(motion.camera, field + '.camera')
+  if ('pictogram' in motion) validatePictogram(motion.pictogram, field + '.pictogram')
+}
+
 function validateMove(m, file, {groups, regions}, motions) {
   fields(m, file, ['id', 'name', 'group', 'seconds', 'reps', 'secondsPerRep', 'sets', 'perSide',
     'motion', 'image', 'steps', 'equipment', 'targets', 'cue', 'voice', 'phases', 'caution', 'breathing',
@@ -98,8 +158,11 @@ function validateMove(m, file, {groups, regions}, motions) {
     for (const name of m.targets) check(regions.includes(name), file + '.targets', 'unknown region ' + name)
   }
   if ('motion' in m) {
-    text(m.motion, file + '.motion')
-    check(Object.hasOwn(motions, m.motion), file + '.motion', 'no such preset in motions.json')
+    if (m.motion && typeof m.motion === 'object') validateMovement(m.motion, file + '.motion')
+    else {
+      text(m.motion, file + '.motion')
+      check(Object.hasOwn(motions, m.motion), file + '.motion', 'no such preset in motions.json')
+    }
     check(!('image' in m), file, 'choose motion or image')
   }
   if ('breathing' in m) check(['synced', 'steady'].includes(m.breathing), file + '.breathing', 'expected synced or steady')
@@ -129,8 +192,6 @@ function loadCatalog(dir = contentDir) {
     check(new Set(catalog[key]).size === catalog[key].length, 'catalog.json.' + key, 'duplicate name')
   }
   const motions = readJSON(dir, 'motions.json')
-  const angles = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
-  const svgPath = value => typeof value === 'string' && /^[MmZzLlHhVvCcSsQqTtAa0-9., +\-]+$/.test(value)
   const rigs = new Set()
   for (const [name, preset] of Object.entries(motions)) {
     const key = 'motions.json.' + name
@@ -138,12 +199,9 @@ function loadCatalog(dir = contentDir) {
     integer(preset.rig, key + '.rig', 0, 999)
     check(!rigs.has(preset.rig), key + '.rig', 'another preset already uses rig ' + preset.rig)
     rigs.add(preset.rig)
-    fields(preset.camera, key + '.camera', ['start', 'detail'])
-    check(angles(preset.camera.start) && angles(preset.camera.detail), key + '.camera', 'expected [azimuth, elevation] in degrees')
-    const p = preset.pictogram
-    fields(p, key + '.pictogram', ['head', 'body', 'front', 'back', 'support'])
-    check(angles(p.head) && ['body', 'front', 'back'].every(k => svgPath(p[k])) && (p.support === undefined || svgPath(p.support)),
-      key + '.pictogram', 'expected head [x, y] and SVG paths body, front, back and optional support')
+    validateCamera(preset.camera, key + '.camera')
+    check(preset.camera.start && preset.camera.detail, key + '.camera', 'expected start and detail')
+    if ('pictogram' in preset) validatePictogram(preset.pictogram, key + '.pictogram')
   }
   check([...rigs].every(rig => rig < rigs.size), 'motions.json', 'number rigs 0 to ' + (rigs.size - 1) + ' without gaps')
   const byID = new Map()
@@ -183,10 +241,25 @@ function loadCatalog(dir = contentDir) {
   return {...catalog, exercises, motions}
 }
 
-module.exports = {loadCatalog, contentDir}
+// Name every hand and foot that a described movement places further away than the limb reaches.
+function reachProblems(exercises) {
+  const {bundle} = require('./build.cjs')
+  const module_ = {exports: {}}
+  new Function('module', 'exports', 'require', bundle({
+    entryPoints: ['src/scene/poses.js'], format: 'cjs', platform: 'node', external: ['three']
+  }))(module_, module_.exports, require)
+  return exercises.filter(m => m.motion?.poses).flatMap(m => {
+    const pose = module_.exports.describe(m.motion)
+    return m.motion.poses.flatMap(({at}) => pose(at).limbs.flatMap((limb, n) => limb.miss > .5
+      ? [m.name + ': at ' + at + ' the ' + ['left', 'right'][n] + ' ' + limb.missing + ' is ' + Math.ceil(limb.miss) + ' cm out of reach'] : []))
+  })
+}
+
+module.exports = {loadCatalog, reachProblems, contentDir}
 if (require.main === module) {
   try {
-    const data = loadCatalog()
+    const data = loadCatalog(), problems = reachProblems(data.exercises)
+    if (problems.length) throw new Error(problems.join('\n'))
     console.log('Validated ' + data.exercises.length + ' exercises and ' + data.routines.length + ' routines.')
   } catch (err) {
     console.error(err.message)

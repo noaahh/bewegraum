@@ -31,7 +31,7 @@ This creates `content/exercises/morning-stretch.json` with a free ID. Fill it in
 | `reps` + `secondsPerRep` | one of | Repetitions (1 to 50) and pace (1 to 300 s). |
 | `perSide` | | `true` runs everything on the left, then the right. |
 | `sets` | | Repeats, 1 to 20. |
-| `motion` | | Key from `motions.json`. Reuses that 3D movement, camera and pictogram. |
+| `motion` | | Name of a movement in `motions.json` to reuse, or your own, see [movements](#movements). |
 | `image` | | A JPEG, PNG or WebP file next to the JSON, used instead of `motion`. |
 | `equipment` | | List of items, for example `["Matte"]`. |
 | `targets` | | Body regions from `regions` in `catalog.json`. |
@@ -77,21 +77,82 @@ Write the lines for the left side. The app swaps `links` and `rechts` for the ri
 
 ## Movements
 
-[motions.json](../content/motions.json) maps a movement name to its 3D animation:
+An exercise can bring its own animated movement. You describe a few poses, the app fills in everything between them, solves knees and elbows, and draws the library icon. No code needed.
+
+```sh
+bun run exercise arm-raise --movement
+```
+
+This adds a sample `motion` to the new exercise file:
+
+```json
+"motion": {
+  "start": "standing",
+  "works": ["arms"],
+  "camera": {"start": [40, 10]},
+  "poses": [
+    {"at": 0},
+    {"at": 0.5, "arms": [170, 10, 0]}
+  ]
+}
+```
+
+Both arms hang at the start, are overhead halfway through and come back down. Change the numbers, run `bun run build`, reload `index.html` and look. `bun run check` names any hand or foot that is placed out of reach.
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `start` | | Starting position: `standing` (default), `chair`, `floor` (long sit), `kneeling`, `all-fours`, `back` (knees bent) or `side` (left side up). |
+| `poses` | yes | Poses in order. `at` is the moment within a repetition, or within 5 seconds for timed exercises: from 0 to below 1. A pose only lists what changes from the one before. |
+| `hold` | | `true` for held stretches: move in once and stay in the last pose. `at` may then be 1. |
+| `works` | | What to show in orange: `arms`, `legs`, `leftArm`, `rightArm`, `leftLeg`, `rightLeg`. |
+| `props` | | For example `[{"type": "chair", "at": [0, 0, -2]}]`. Types with a place: `chair`, `table`, `wall`, `step`, `cushion`, `towel`. `stick` and `band` go between the hands. |
+| `camera` | | `start` and optionally `detail`: `[around, above]` in degrees. `[0, 0]` is the front, `[90, 0]` the athlete's left side. `"focus": "legs"` zooms in on them. |
+| `pictogram` | | Only if you want to replace the automatic icon, see below. |
+
+### What a pose can set
+
+Places are `[x, y, z]` in centimetres: x to the athlete's left, y up, z forward. The figure is about 1.8 m tall.
+
+Place what touches something, and use angles for what moves freely:
+
+| Field | Meaning |
+| --- | --- |
+| `feet`, `hands` | Where ankles or wrists are. A foot flat on the floor has y = 7, a hand y = 6. |
+| `legs`, `arms` | `[forward, out, bend]` in degrees from hanging straight down along the trunk. Arms `[90, 0, 0]` point forward, `[0, 90, 0]` to the sides, `[180, 0, 0]` overhead. |
+| `hips` | Where the middle of the pelvis is. Standing is `[0, 94, 0]`. |
+| `lean`, `sideways` | Trunk tilt in degrees. `lean` 90 is face down, -90 on the back. |
+| `roll`, `twist` | Turn the whole body, or only the shoulders, around the trunk. |
+| `nod` | Head forward (positive) or back. |
+| `knees`, `elbows`, `toes` | Optional directions, for example `"knees": [0, 1, 0]` to point the knees up. |
+
+`feet`, `hands`, `legs`, `arms`, `knees`, `elbows` and `toes` describe the left side, and the right side mirrors them. For one side only, write `leftFoot`, `rightHand`, `leftArm`, `rightLeg`, `leftKnee`, `rightElbow` or `leftToes`. For exercises with `perSide`, describe the left side.
+
+A held stretch and a one-sided movement:
+
+```json
+"motion": {
+  "start": "standing", "hold": true, "works": ["legs"], "camera": {"start": [80, 8]},
+  "poses": [{"at": 0}, {"at": 0.8, "lean": 115, "hips": [0, 93, -12], "arms": [95, 0, 5]}]
+}
+```
+
+```json
+"motion": {
+  "start": "all-fours", "works": ["rightArm", "leftLeg"], "camera": {"start": [70, 14]},
+  "poses": [{"at": 0}, {"at": 0.5, "rightArm": [165, 0, 0], "leftLeg": [-8, 0, 0]}]
+}
+```
+
+### Built-in movements
+
+[motions.json](../content/motions.json) lists the movements written in code. Any exercise can reuse one by name.
 
 | Field | Meaning |
 | --- | --- |
 | `rig` | Number of the pose in `src/scene/rig.js`. Rigs are numbered 0 to n-1 without gaps. |
-| `camera.start` | `[azimuth, elevation]` in degrees for the first view. |
-| `camera.detail` | Second angle the camera eases to during training and back, on a 20-second cycle. |
-| `pictogram` | 48×48 SVG icon: `head` as `[x, y]`, path strings `body`, `front` (near limbs), `back` (far limbs) and optional `support` (a prop). |
+| `camera` | As above. During training the camera eases to `detail` and back, on a 20-second cycle. |
+| `pictogram` | 48×48 SVG icon: `head` as `[x, y]`, path strings `body`, `front` (near limbs), `back` (far limbs) and optional `support` (a prop). Without it, the icon is drawn from the pose. |
 
-A new 3D movement needs code as well as data:
+Code is only worth it for paths that poses cannot describe, such as knees circling a fixed ankle. Add a `case` for the next rig number in `pose(i, time, phase)` in `src/scene/rig.js`, its props in `src/scene/props.js` and the preset in `motions.json`.
 
-1. In `src/scene/rig.js`, add a `case` for the next rig number to the root and limb switches in `pose(i, time, phase)`. `time` counts cycles since the start, so a held stretch can move in once and then sink deeper. Coordinates are centimetres, +X the athlete's left, +Y up, +Z forward. Place feet and hands; knees and elbows are solved for you.
-2. In `src/scene/figure.js`, add the same `case` for the 2D fallback.
-3. Add props such as a wall, step or band in `draw` in `src/scene/model.js`.
-4. Add the preset to `motions.json` and point an exercise at it.
-5. Run `uv run tests/check.py` and `bun run test`, and review any new screenshots before accepting them.
-
-`tests/check.py` samples every movement for segment lengths, joint clearance, knee angles and, for standing movements, balance over the feet.
+`uv run tests/check.py` samples every movement, built-in or described, for segment lengths, joint clearance and knee angles, and some standing ones for balance over the feet. Run it and `bun run test` after any movement change, and review new screenshots before accepting them.
